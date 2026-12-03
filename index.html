@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Chronicle — Thursday, December 3, 2026</title>
+<meta name="description" content="The Daily Chronicle: a vintage broadsheet assembled daily from the world's free press.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=IM+Fell+English:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #e8dec8;
+    --ink: #1c1811;
+    --ink-soft: #3a3226;
+    --rule: #2b2419;
+    --faint: #6b5d45;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: #d9cdb2; }
+
+  body {
+    margin: 0;
+    padding: 0 0 3rem;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse at 18% 8%, rgba(120, 96, 60, 0.10), transparent 55%),
+      radial-gradient(ellipse at 84% 92%, rgba(96, 74, 44, 0.12), transparent 60%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/></svg>");
+    font-family: "IM Fell English", Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .sheet {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.2rem 2.4rem 3rem;
+    background: rgba(240, 232, 214, 0.55);
+    box-shadow: 0 0 0 1px rgba(60, 46, 26, 0.25), 0 22px 48px rgba(60, 44, 22, 0.18);
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead { text-align: center; }
+
+  .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.55rem;
+  }
+
+  .masthead h1 {
+    font-family: "UnifrakturMaguntia", "Playfair Display", serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 7.4vw, 5.6rem);
+    line-height: 1.02;
+    margin: 0.55rem 0 0.4rem;
+    letter-spacing: 0.015em;
+  }
+
+  .double-rule {
+    border-top: 3px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    height: 5px;
+    margin: 0.5rem 0 0.45rem;
+  }
+
+  .double-rule.thin {
+    border-top: 2px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    height: 4px;
+  }
+
+  .edition-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 0.45rem 0 0.2rem;
+  }
+
+  /* ---------- Lead ---------- */
+  .lead {
+    margin: 2.1rem 0 1.6rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .lead h2 {
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4.4vw, 3.3rem);
+    line-height: 1.05;
+    margin: 0 0 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .lead h2 a { text-decoration: none; }
+  .lead h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+  .lead .deck {
+    font-size: 1.12rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .lead .deck::first-letter {
+    float: left;
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: 4.4rem;
+    line-height: 0.82;
+    padding: 0.1rem 0.55rem 0 0;
+    color: var(--ink);
+  }
+
+  .kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 0.7rem;
+  }
+
+  /* ---------- Grid ---------- */
+  .broadsheet {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .broadsheet > article {
+    padding: 0 1.5rem 1.7rem;
+    border-right: 1px solid rgba(43, 36, 25, 0.35);
+    margin-bottom: 1.4rem;
+  }
+
+  .broadsheet > article:nth-child(3n) { border-right: none; }
+
+  .broadsheet > article:nth-child(n + 4) {
+    border-top: 1px solid rgba(43, 36, 25, 0.35);
+    padding-top: 1.6rem;
+  }
+
+  article h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    font-size: 1.42rem;
+    line-height: 1.14;
+    margin: 0.7rem 0 0.5rem;
+  }
+
+  article h3 a { text-decoration: none; }
+  article h3 a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
+
+  article p { margin: 0; font-size: 1rem; }
+
+  .section-tag {
+    font-family: "IM Fell English", serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--faint);
+    border-top: 1px solid rgba(43, 36, 25, 0.35);
+    padding-top: 0.4rem;
+    display: block;
+    margin-bottom: 0.55rem;
+  }
+
+  /* ---------- Media frames ---------- */
+  figure.media { margin: 0 0 0.85rem; }
+
+  .frame {
+    position: relative;
+    overflow: hidden;
+    background: #14110c;
+    border: 1px solid var(--rule);
+    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px rgba(43, 36, 25, 0.5);
+    aspect-ratio: 16 / 10;
+  }
+
+  .frame.tall { aspect-ratio: 4 / 3; }
+
+  .frame video,
+  .frame .living {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .frame video {
+    filter: grayscale(100%) contrast(1.35) sepia(18%);
+  }
+
+  .frame .living {
+    filter: grayscale(100%) contrast(1.35) sepia(18%);
+    animation: kenburns 24s ease-in-out infinite alternate;
+    transform-origin: 52% 48%;
+    will-change: transform;
+  }
+
+  .frame.flicker::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(232, 222, 200, 0.06);
+    mix-blend-mode: screen;
+    animation: flicker 5.5s steps(12, end) infinite;
+  }
+
+  .no-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-family: "UnifrakturMaguntia", serif;
+    font-size: 2.1rem;
+    color: rgba(232, 222, 200, 0.5);
+    letter-spacing: 0.05em;
+  }
+
+  figcaption.credit {
+    font-size: 0.66rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding-top: 0.35rem;
+    border-bottom: 1px dotted rgba(43, 36, 25, 0.4);
+    padding-bottom: 0.3rem;
+  }
+
+  @keyframes kenburns {
+    0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+    35%  { transform: scale(1.10) translate3d(-1.8%, 1.2%, 0); }
+    70%  { transform: scale(1.14) translate3d(1.6%, -1.4%, 0); }
+    100% { transform: scale(1.06) translate3d(-0.8%, -0.6%, 0); }
+  }
+
+  @keyframes flicker {
+    0%   { opacity: 0.10; }
+    8%   { opacity: 0.02; }
+    16%  { opacity: 0.14; }
+    27%  { opacity: 0.04; }
+    38%  { opacity: 0.12; }
+    49%  { opacity: 0.01; }
+    61%  { opacity: 0.13; }
+    73%  { opacity: 0.03; }
+    86%  { opacity: 0.09; }
+    100% { opacity: 0.05; }
+  }
+
+  /* ---------- Footer ---------- */
+  .colophon {
+    margin-top: 1.6rem;
+    padding-top: 1.1rem;
+    border-top: 3px double var(--rule);
+    text-align: center;
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .colophon .rule {
+    font-family: "UnifrakturMaguntia", serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: none;
+    color: var(--faint);
+    margin-top: 0.35rem;
+  }
+
+  .colophon .small {
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 0.72rem;
+    color: var(--faint);
+    margin-top: 0.5rem;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .sheet { padding: 1.6rem 1.4rem 2.4rem; }
+    .broadsheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .broadsheet > article:nth-child(3n) { border-right: 1px solid rgba(43, 36, 25, 0.35); }
+    .broadsheet > article:nth-child(2n) { border-right: none; }
+    .broadsheet > article:nth-child(n + 3) {
+      border-top: 1px solid rgba(43, 36, 25, 0.35);
+      padding-top: 1.6rem;
+    }
+    .lead { grid-template-columns: 1fr; gap: 1.2rem; }
+    .lead .media { order: -1; }
+  }
+
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    .sheet { padding: 1.2rem 1rem 2rem; }
+    .broadsheet { grid-template-columns: 1fr; }
+    .broadsheet > article {
+      border-right: none;
+      padding: 0 0 1.4rem;
+      border-bottom: 1px solid rgba(43, 36, 25, 0.3);
+    }
+    .broadsheet > article:nth-child(n + 3) { padding-top: 0; border-top: none; }
+    .eyebrow { flex-direction: column; gap: 0.2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frame .living, .frame.flicker::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>Vol. CXXIV · No. 337</span>
+      <span>Price: One Penny</span>
+      <span>Afternoon Edition</span>
+    </div>
+    <h1>The Daily Chronicle</h1>
+    <div class="double-rule"></div>
+    <div class="edition-line">
+      <span>Thursday, December 3, 2026</span>
+      <span>Compiled from the World's Free Press</span>
+      <span>Afternoon Edition</span>
+    </div>
+    <div class="double-rule thin"></div>
+  </header>
+
+  <section class="lead">
+  <div class="copy">
+    <div class="kicker">Lead Story · NPR</div>
+    <h2><a href="https://www.npr.org/2026/12/03/g-s1-156611/theres-a-better-way-to-facetime-with-your-grandkids" target="_blank" rel="noopener noreferrer">There&#x27;s a better way to FaceTime with your grandkids</a></h2>
+    <p class="deck">Video chatting with little kids can be chaotic for everyone involved. Here&#x27;s how to make it a more pleasant and meaningful experience.</p>
+  </div>
+  <div class="media"><figure class="media"><div class="frame tall flicker"><img class="living" src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2100x1181+0+159/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F19%2F50%2Fa5e26a194998bd10ffdddd2155c7%2Ffacetime-dreadful-final.jpg" alt="There&#x27;s a better way to FaceTime with your grandkids" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NPR</figcaption></figure></div>
+</section>
+
+  <main class="broadsheet">
+    <article>
+  <span class="section-tag">The Guardian</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.guim.co.uk/img/media/2927bda3936aef3cb13feb7f94e4beae2022d4e5/726_0_2774_2219/master/2774.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=9e6cfb479bbde909a24b9411893192d0" alt="Voters prepare to drop their marbles in ‘uniquely Gambian’ electoral process" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure>
+  <h3><a href="https://www.theguardian.com/world/2026/dec/03/gambia-election-voters-drop-marbles" target="_blank" rel="noopener noreferrer">Voters prepare to drop their marbles in ‘uniquely Gambian’ electoral process</a></h3>
+  <p>System dates back to colonial era and country’s first universal suffrage election, and endures due to simplicity and transparency In the nine presidential elections that the Gambia has held since independence in 1965, polling stations have echoed with the…</p>
+</article>
+<article>
+  <span class="section-tag">BBC News</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/6720/live/68e1be20-ef21-11f1-99a1-253766e7ad8b.jpg" alt="Tech companies issue urgent call for advanced security over AI threat" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC News</figcaption></figure>
+  <h3><a href="https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Tech companies issue urgent call for advanced security over AI threat</a></h3>
+  <p>Major tech firms are calling for encryption upgrades after a warning from US security agency the NSA.</p>
+</article>
+<article>
+  <span class="section-tag">NBC News</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261203-jensen-huang-sworn-in-mnh-1020-53e914.jpg" alt="Jensen Huang testifies again as the Nvidia saga snowballs" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NBC News</figcaption></figure>
+  <h3><a href="https://www.nbcnews.com/business/corporations/jensen-huang-senate-testimony-nvidia-saga-rcna612539" target="_blank" rel="noopener noreferrer">Jensen Huang testifies again as the Nvidia saga snowballs</a></h3>
+  <p>The saga that began with Nvidia CEO Jensen Huang’s affairs has mushroomed into a national security scandal that has engulfed the company.</p>
+</article>
+<article>
+  <span class="section-tag">ABC News</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.abcnewsfe.com/a/679d012c-3172-48cb-89a2-d74e0019eea7/wirestory_e936bb5401b601ff02e8d418747b1f73_16x9.jpg?w=1600" alt="Ice Love: 80-year-old ice dancers glide across Budapest&#x27;s City Park rink as it marks 100 years" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · ABC News</figcaption></figure>
+  <h3><a href="https://abcnews.com/International/wireStory/ice-love-80-year-ice-dancers-glide-budapests-138625048" target="_blank" rel="noopener noreferrer">Ice Love: 80-year-old ice dancers glide across Budapest&#x27;s City Park rink as it marks 100 years</a></h3>
+  <p>Two octogenarian ice dancers glide gracefully through the winter air at Budapest&#x27;s City Park Ice Rink</p>
+</article>
+<article>
+  <span class="section-tag">The Independent</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://static.independent.co.uk/2026/12/03/15/2026-12-03T152319Z_1226491418_RC2F0PA3LTLG_RTRMADP_3_NVIDIA-CEO-CONGRESS.JPG?width=1200&amp;auto=webp&amp;crop=3%3A2" alt="Nvidia CEO Jensen Huang called a liar in tense Senate grilling over chip sales to China: Live updates" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Independent</figcaption></figure>
+  <h3><a href="https://www.independent.co.uk/news/world/americas/us-politics/jensen-huang-nvidia-ceo-hearing-live-updates-b3095725.html" target="_blank" rel="noopener noreferrer">Nvidia CEO Jensen Huang called a liar in tense Senate grilling over chip sales to China: Live updates</a></h3>
+  <p>‘Mr. Huang has repeatedly lied to the American people, lied to his investors, and perhaps lied to government regulators,’ Elizabeth Warren said</p>
+</article>
+<article>
+  <span class="section-tag">NPR</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/7688x4322+0+0/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fa4%2F83%2F3f4f13ff4bc0bc0e75c4c41eb23f%2Fap26337441754642.jpg" alt="India&#x27;s parliament expansion draws scrutiny over gerrymandering, Modi gains" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NPR</figcaption></figure>
+  <h3><a href="https://www.npr.org/2026/12/03/g-s1-156762/indias-parliament-expansion-draws-scrutiny-over-gerrymandering-modi-gains" target="_blank" rel="noopener noreferrer">India&#x27;s parliament expansion draws scrutiny over gerrymandering, Modi gains</a></h3>
+  <p>The expansion ties to delimitation, potentially affecting representation between northern and southern states. Critics fear it could advantage Modi&#x27;s strongholds, despite government assurances of fairness.</p>
+</article>
+<article>
+  <span class="section-tag">The Guardian</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.guim.co.uk/img/media/30f28601732f499ce14bb1c4fac20a7700c2b751/128_0_1280_1024/master/1280.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=022a218a6e39c3ad8f958992b89ec479" alt="British police fly to Grenada to investigate suspicious death of UK national" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure>
+  <h3><a href="https://www.theguardian.com/world/2026/dec/03/british-police-grenada-death-uk-national" target="_blank" rel="noopener noreferrer">British police fly to Grenada to investigate suspicious death of UK national</a></h3>
+  <p>Met officers to spend a week on Caribbean island after campaign by family of Andrew Frederick, whose body was found in January Metropolitan police officers have flown to the Caribbean to investigate the suspicious death of a British man in Grenada after an…</p>
+</article>
+<article>
+  <span class="section-tag">BBC News</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/e329/live/dcfa5680-ef28-11f1-a094-5fdc692f3e33.jpg" alt="&#x27;It&#x27;s completely off the charts&#x27;: El Niño phenomenon is strongest since records began, UN declares" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC News</figcaption></figure>
+  <h3><a href="https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">&#x27;It&#x27;s completely off the charts&#x27;: El Niño phenomenon is strongest since records began, UN declares</a></h3>
+  <p>This year&#x27;s El Niño is the strongest since records began in 1950, the UN&#x27;s weather and climate agency says.</p>
+</article>
+<article>
+  <span class="section-tag">NBC News</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261203-ai-cybersecurity-mb-0801-babc0b.jpg" alt="‘Do not ignore this’: Tech giants issue urgent call to upgrade security over AI threat" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NBC News</figcaption></figure>
+  <h3><a href="https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556" target="_blank" rel="noopener noreferrer">‘Do not ignore this’: Tech giants issue urgent call to upgrade security over AI threat</a></h3>
+  <p>Some of the world’s most powerful tech companies have issued an extraordinary late-night warning for the world to adopt a more advanced form of encryption “as soon as possible” amid fears the current methods might be compromised by advances in AI.</p>
+</article>
+<article>
+  <span class="section-tag">ABC News</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.abcnewsfe.com/a/c4c8af12-74b5-4ee0-a1c5-135d50681440/wirestory_8cc0a99f68b8a9b778668dc35bf1d019_16x9.jpg?w=1600" alt="India’s parliamentary expansion draws scrutiny over gerrymandering and political gains for Modi" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · ABC News</figcaption></figure>
+  <h3><a href="https://abcnews.com/International/wireStory/indias-parliamentary-expansion-draws-scrutiny-gerrymandering-political-gains-138628937" target="_blank" rel="noopener noreferrer">India’s parliamentary expansion draws scrutiny over gerrymandering and political gains for Modi</a></h3>
+  <p>Prime Minister Narendra Modi has initiated a significant electoral overhaul in India, aiming to expand Parliament and redraw voting boundaries before the 2029 general election</p>
+</article>
+<article>
+  <span class="section-tag">The Independent</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://static.independent.co.uk/2026/12/03/15/00/Tyler-Wilkinson.jpg?width=1200&amp;auto=webp&amp;trim=80%2C2%2C80%2C0" alt="Ex-’America’s Most Wanted’ fugitive faces sentencing after selling fentanyl-laced pills on Snapchat to a teen" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Independent</figcaption></figure>
+  <h3><a href="https://www.independent.co.uk/news/world/americas/crime/tyler-wilkinson-fentanyl-overdose-sentencing-b3096324.html" target="_blank" rel="noopener noreferrer">Ex-’America’s Most Wanted’ fugitive faces sentencing after selling fentanyl-laced pills on Snapchat to a teen</a></h3>
+  <p>An Orange County man who was once an &quot;America&#x27;s Most Wanted&quot; fugitive faces sentencing today</p>
+</article>
+<article>
+  <span class="section-tag">NPR</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/8256x4644+0+430/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fe3%2F9c%2F2ee312a74746bb78696bffbe11d8%2Fgettyimages-2307913615.jpg" alt="SCOTUS skeptical in gun case. And, Nolan Wells&#x27; parents discuss fight for answers" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NPR</figcaption></figure>
+  <h3><a href="https://www.npr.org/2026/12/03/g-s1-156758/up-first-newsletter-ar-15-scotus-faa-duffy-jensen-huang-nolan-wells" target="_blank" rel="noopener noreferrer">SCOTUS skeptical in gun case. And, Nolan Wells&#x27; parents discuss fight for answers</a></h3>
+  <p>The conservative Supreme Court majority appears inclined to bar state and local governments from adopting bans on semi-automatic weapons. And, Nolan Wells&#x27; parents sit down for an interview with NPR.</p>
+</article>
+<article>
+  <span class="section-tag">The Guardian</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.guim.co.uk/img/media/86bde8b74808eb4d61a40c451717554df2de5662/735_2031_1744_1394/master/1744.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=2b3ea31ff9d42ebf0bbbae123c4096f3" alt="British charity runner in critical condition after Colombia road incident" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure>
+  <h3><a href="https://www.theguardian.com/uk-news/2026/dec/03/british-charity-runner-critical-condition-colombia-road-incident-mike-humphreys" target="_blank" rel="noopener noreferrer">British charity runner in critical condition after Colombia road incident</a></h3>
+  <p>Mike Humphreys was 150 miles from end of challenge to run length of South America when he was seriously injured A British endurance athlete who is running the length of South America for charity is in a critical condition in hospital after being involved in a…</p>
+</article>
+<article>
+  <span class="section-tag">BBC News</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/7fd4/live/f96925a0-ef17-11f1-8cfa-0705f7da6c54.jpg" alt="Electricity grid operator boss resigns as government backs fresh leadership" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC News</figcaption></figure>
+  <h3><a href="https://www.bbc.co.uk/news/articles/cr20vzlgq2z5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Electricity grid operator boss resigns as government backs fresh leadership</a></h3>
+  <p>The government says it supports the decision by Neso&#x27;s board that fresh leadership was needed</p>
+</article>
+<article>
+  <span class="section-tag">NBC News</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://media-cldnry.s-nbcnews.com/image/upload/t_social_share_1200x630_center,f_auto,q_auto:best/mpx/2704722219/2026_12/1796300956423_tdy_news_7a_engel_ukraine_strikes_261203_S3_1920x1080-xlxqlz.jpg" alt="Russian Drone Attacks Across Ukraine Kill Dozens" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NBC News</figcaption></figure>
+  <h3><a href="https://www.today.com/video/us-warns-russia-ukraine-war-could-spread-into-other-countries-274568773726" target="_blank" rel="noopener noreferrer">Russian Drone Attacks Across Ukraine Kill Dozens</a></h3>
+  <p>Russia launched a new and deadly wave of attacks across Ukraine amid a new warning from the United States that the nearly 5-year-old conflict could spread into other countries. NBC’s Richard Engel reports for TODAY.</p>
+</article>
+<article>
+  <span class="section-tag">ABC News</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.abcnewsfe.com/a/d6a64556-aaf5-4050-8daf-b7b3ef74584d/wirestory_db8cb04e8bcd75db07e3b776958f2ee5_16x9.jpg?w=1600" alt="Criminal groups tighten grip across the Brazilian Amazon, now in over half its cities" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · ABC News</figcaption></figure>
+  <h3><a href="https://abcnews.com/International/wireStory/criminal-groups-tighten-grip-brazilian-amazon-now-half-138626760" target="_blank" rel="noopener noreferrer">Criminal groups tighten grip across the Brazilian Amazon, now in over half its cities</a></h3>
+  <p>A new report finds that criminal groups have expanded their reach across the Brazilian Amazon and now operate in more than half its municipalities</p>
+</article>
+<article>
+  <span class="section-tag">The Independent</span>
+  <figure class="media"><div class="frame flicker"><img class="living" src="https://static.independent.co.uk/2026/12/03/13/25/Screenshot-2026-12-03-at-13-26-26.png?width=1200&amp;auto=webp&amp;trim=13%2C1%2C37%2C0" alt="Teen mauled by bear undergoes face and skull reconstruction after brutal attack near Yellowstone National Park" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Independent</figcaption></figure>
+  <h3><a href="https://www.independent.co.uk/news/world/americas/montana-state-university-bear-dawson-hoaglin-b3096178.html" target="_blank" rel="noopener noreferrer">Teen mauled by bear undergoes face and skull reconstruction after brutal attack near Yellowstone National Park</a></h3>
+  <p>​Dawson Hoaglin needed eight hours of surgery after suffering “severe facial trauma” in the assault near Cinnabar Basin in Park County</p>
+</article>
+  </main>
+
+  <footer class="colophon">
+    <div>Set in UnifrakturMaguntia, Playfair Display &amp; IM Fell English — printed by machine in the cloud.</div>
+    <div>All dispatches belong to their respective publishers. Headlines link to the original reporting.</div>
+    
+    <div class="rule">— Last updated 2026-12-03 16:01:52 UTC —</div>
+  </footer>
+
+</div>
+</body>
+</html>
