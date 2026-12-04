@@ -33,7 +33,7 @@ import requests
 
 USER_AGENT = "DailyChronicleBot/1.0"
 TIMEOUT = 15
-MAX_PER_FEED = 3
+MAX_PER_FEED = 6
 SUMMARY_LIMIT = 260
 MAX_VIDEOS = 6
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
@@ -60,21 +60,54 @@ BROWSER_UA = (
     "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 )
 
-FEEDS = [
-    ("NPR", "https://feeds.npr.org/1001/rss.xml"),
-    ("The Guardian", "https://www.theguardian.com/world/rss"),
-    ("BBC News", "https://feeds.bbci.co.uk/news/rss.xml"),
-    ("NBC News", "https://feeds.nbcnews.com/nbcnews/public/news"),
-    ("ABC News", "https://abcnews.go.com/abcnews/internationalheadlines"),
-    ("The Independent", "https://www.independent.co.uk/news/world/rss"),
+# Every desk the paper draws from, tagged with the section it files under.
+# (section key, source name, feed url, how many stories to take)
+DESKS: list[tuple[str, str, str, int]] = [
+    # --- World -------------------------------------------------------------
+    ("world", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", 4),
+    ("world", "BBC News", "https://feeds.bbci.co.uk/news/world/rss.xml", 4),
+    ("world", "The Guardian", "https://www.theguardian.com/world/rss", 4),
+    ("world", "NPR", "https://feeds.npr.org/1001/rss.xml", 3),
+    # --- Politics ----------------------------------------------------------
+    ("politics", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml", 4),
+    ("politics", "BBC Politics", "https://feeds.bbci.co.uk/news/politics/rss.xml", 4),
+    ("politics", "The Independent", "https://www.independent.co.uk/news/world/americas/us-politics/rss", 4),
+    # --- Business ----------------------------------------------------------
+    ("business", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", 5),
+    ("business", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml", 4),
+    ("business", "The Guardian", "https://www.theguardian.com/uk/business/rss", 4),
+    # --- Technology --------------------------------------------------------
+    ("technology", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml", 5),
+    ("technology", "BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml", 4),
+    ("technology", "The Guardian", "https://www.theguardian.com/uk/technology/rss", 4),
+    # --- Science -----------------------------------------------------------
+    ("science", "BBC Science", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", 5),
+    ("science", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml", 4),
+    ("science", "The Guardian", "https://www.theguardian.com/science/rss", 3),
+    # --- Health ------------------------------------------------------------
+    ("health", "BBC Health", "https://feeds.bbci.co.uk/news/health/rss.xml", 5),
+    ("health", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Health.xml", 4),
+    ("health", "NPR Health", "https://feeds.npr.org/1128/rss.xml", 3),
+    # --- Culture -----------------------------------------------------------
+    ("culture", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml", 5),
+    ("culture", "BBC Entertainment", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", 4),
+    ("culture", "The Guardian", "https://www.theguardian.com/uk/culture/rss", 4),
+    # --- Sports ------------------------------------------------------------
+    ("sports", "BBC Sport", "https://feeds.bbci.co.uk/sport/rss.xml", 6),
+    ("sports", "The Guardian", "https://www.theguardian.com/uk/sport/rss", 5),
 ]
+
+# Kept as an alias so code that iterates sources keeps working.
+FEEDS = DESKS
 
 # Rejected feeds, with the evidence, so they are not re-added blindly:
 #   CNN            — feed frozen at April 2023 (last feed update Aug 2024)
 #   AP News        — Google News returns one identical placeholder image per story
-#   Sky News       — only 5 entries, 4 within the freshness window
+#   Sky News       — only 5 entries, 4 inside the freshness window
 #   Al Jazeera, CBS, DW, Euronews, Washington Post — ship no images
 #   USA Today      — HTTP 402
+#   NYT Sports     — empty feed (0 entries)
+#   NPR Science    — nothing fresh, 1 of 6 entries carries a picture
 
 VIDEO_EXTS = (".mp4", ".webm", ".m4v", ".mov", ".ogv")
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif")
@@ -136,6 +169,44 @@ def strip_html(raw: str) -> str:
     text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
     text = re.sub(r"(?s)<[^>]+>", " ", text)
     text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def clean_summary(text: str) -> str:
+    """Drop publisher navigation boilerplate that leaks into RSS summaries.
+
+    The Guardian ships lines like "All the latest football news going into the
+    weekend | Fixtures | Tables | Mail Alex", which reads as nonsense next to a
+    headline.
+    """
+    if not text:
+        return ""
+    # Cut everything from a pipe-separated link farm onward.
+    if text.count("|") >= 2:
+        head = text.split("|")[0].strip()
+        if len(head) >= 40:
+            text = head
+    # Boilerplate that can appear anywhere, not just at the start.
+    for phrase in (
+        "All the latest football news",
+        "All the latest news",
+        "Sign up for our newsletter",
+        "Subscribe to our newsletter",
+        "Follow us on Twitter",
+        "Read more:",
+        "This article was amended",
+        "Fixtures | Tables",
+    ):
+        idx = text.lower().find(phrase.lower())
+        if idx > 0:
+            text = text[:idx].rstrip(" \u2014-:|\u00b7,")
+        elif idx == 0:
+            rest = text[len(phrase):].lstrip(" \u2014-:|\u00b7")
+            text = rest if len(rest) >= 40 else ""
+    # Trailing pipe fragments left behind ("... into the weekend | Fixtures").
+    if " | " in text and len(text.split(" | ")[0]) >= 40:
+        text = text.split(" | ")[0]
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
@@ -340,6 +411,103 @@ def keywords(headline: str) -> list[str]:
     return [w.lower() for w in words if w.lower() not in STOPWORDS and len(w) > 3]
 
 
+# Section assignment for the desk tabs. Each entry is (key, label, needles).
+# Order matters: the first section matching a headline wins, so the specific
+# desks are listed before the broad ones.
+SECTIONS: list[tuple[str, str, tuple[str, ...]]] = [
+    (
+        "technology",
+        "Technology",
+        (
+            "ai", "artificial intelligence", "nvidia", "chip", "chips",
+            "semiconductor", "tech", "google", "microsoft", "apple", "meta",
+            "openai", "robot", "software", "cyber", "hack", "data center",
+            "algorithm", "silicon", "gpu", "startup", "spacex", "satellite",
+            "tesla", "smartphone", "app",
+        ),
+    ),
+    (
+        "business",
+        "Business",
+        (
+            "market", "markets", "stock", "stocks", "economy", "economic",
+            "inflation", "bank", "banks", "trade", "tariff", "tariffs",
+            "investor", "investors", "investing", "earnings", "revenue",
+            "price", "prices", "jobs", "unemployment", "retail", "billion",
+            "million", "merger", "currency", "dollar", "buffett", "wall street",
+        ),
+    ),
+    (
+        "health",
+        "Health",
+        (
+            "health", "hospital", "doctor", "doctors", "disease", "virus",
+            "covid", "vaccine", "cancer", "medical", "medicine", "drug",
+            "drugs", "outbreak", "patients", "fda", "nurse", "opioid",
+            "obesity", "autism", "pandemic",
+        ),
+    ),
+    (
+        "science",
+        "Science",
+        (
+            "science", "scientist", "scientists", "research", "study", "climate",
+            "nasa", "space", "asteroid", "planet", "ocean", "species", "fossil",
+            "physics", "biology", "discovery", "wildlife", "volcano", "earthquake",
+            "weather", "hurricane", "wildfire", "emissions", "carbon", "el nino",
+        ),
+    ),
+    (
+        "sports",
+        "Sports",
+        (
+            "sport", "sports", "football", "soccer", "basketball", "baseball",
+            "nfl", "nba", "olympic", "olympics", "tennis", "golf", "cricket",
+            "coach", "league", "tournament", "athlete", "championship", "match",
+        ),
+    ),
+    (
+        "culture",
+        "Culture",
+        (
+            "film", "movie", "movies", "music", "album", "artist", "art", "books",
+            "book", "novel", "author", "theatre", "theater", "museum", "fashion",
+            "celebrity", "actor", "actress", "netflix", "grammy", "oscar", "royal",
+            "duchess", "duke", "cookies", "recipe", "coachella", "blackpink",
+        ),
+    ),
+    (
+        "politics",
+        "Politics",
+        (
+            "trump", "biden", "senate", "congress", "parliament", "election",
+            "elections", "vote", "voters", "voter", "ballot", "democrat",
+            "democrats", "republican", "republicans", "lawmaker", "lawmakers",
+            "white house", "government", "minister", "president", "policy",
+            "legislation", "supreme court", "testimony", "hearing", "campaign",
+            "political", "subpoena", "governor",
+        ),
+    ),
+]
+
+DEFAULT_SECTION = ("world", "World")
+
+# Section key -> display label, used when a desk is pinned to a section.
+SECTION_LABELS = {key: label for key, label, _ in SECTIONS}
+SECTION_LABELS["world"] = "World"
+
+
+def classify(title: str) -> tuple[str, str]:
+    """Assign a story to a desk section using whole-word headline matching."""
+    low = title.lower()
+    for key, label, needles in SECTIONS:
+        for needle in needles:
+            pattern = r"(?<![a-z])" + re.escape(needle) + r"(?![a-z])"
+            if re.search(pattern, low):
+                return key, label
+    return DEFAULT_SECTION
+
+
 def topic_for(headline: str) -> str:
     """Map a headline to a Commons topic, or '' when nothing fits confidently.
 
@@ -515,7 +683,13 @@ def entry_age_hours(entry) -> float | None:
     return None
 
 
-def fetch_feed(name: str, url: str) -> list[dict]:
+def fetch_feed(name: str, url: str, section: str = "", limit: int = 0) -> list[dict]:
+    """Pull one desk's stories.
+
+    `section` pins every story to that desk, so a Business feed never has to be
+    re-guessed from its headline. An empty section falls back to the classifier.
+    """
+    take = limit or MAX_PER_FEED
     articles: list[dict] = []
     try:
         response = requests.get(
@@ -532,7 +706,7 @@ def fetch_feed(name: str, url: str) -> list[dict]:
         print(f"[warn] {name}: no entries returned")
 
     for entry in entries:
-        if len(articles) >= MAX_PER_FEED:
+        if len(articles) >= take:
             break
 
         age = entry_age_hours(entry)
@@ -545,7 +719,7 @@ def fetch_feed(name: str, url: str) -> list[dict]:
             continue
 
         summary_raw = entry.get("summary", "") or entry.get("description", "") or ""
-        summary = truncate(strip_html(summary_raw))
+        summary = truncate(clean_summary(strip_html(summary_raw)))
 
         video_url, image_url = pick_media(collect_media_links(entry))
         if not image_url or not is_hi_res(image_url):
@@ -560,6 +734,11 @@ def fetch_feed(name: str, url: str) -> list[dict]:
         if not image_url:
             continue
 
+        if section:
+            cat_key, cat_label = section, SECTION_LABELS.get(section, section.title())
+        else:
+            cat_key, cat_label = classify(title)
+
         articles.append(
             {
                 "feed": name,
@@ -572,6 +751,8 @@ def fetch_feed(name: str, url: str) -> list[dict]:
                 "video_credit": "",
                 "video_page": "",
                 "age_hours": age,
+                "category": cat_key,
+                "category_label": cat_label,
             }
         )
 
@@ -587,432 +768,448 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Daily Chronicle — {edition_date}</title>
-<meta name="description" content="The Daily Chronicle: a vintage broadsheet assembled daily from the world's free press.">
+<title>The Daily Planet — __DATE__</title>
+<meta name="description" content="The Daily Planet: an independent newspaper assembled every four hours from the world's free press.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=IM+Fell+English:ital@0;1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-  :root {{
-    --paper: #e8dec8;
-    --ink: #1c1811;
-    --ink-soft: #3a3226;
-    --rule: #2b2419;
-    --faint: #6b5d45;
-  }}
+  :root {
+    --paper: #ffffff;
+    --ink: #121212;
+    --ink-soft: #333333;
+    --muted: #666666;
+    --rule: #dfdfdf;
+    --rule-dark: #121212;
+    --blue: #326891;
+    --hover: #f7f7f7;
+  }
 
-  * {{ box-sizing: border-box; }}
+  * { box-sizing: border-box; }
 
-  html {{ background: #d9cdb2; }}
+  html { background: var(--paper); }
 
-  body {{
+  body {
     margin: 0;
     padding: 0 0 3rem;
+    background: var(--paper);
     color: var(--ink);
-    background-color: var(--paper);
-    background-image:
-      radial-gradient(ellipse at 18% 8%, rgba(120, 96, 60, 0.10), transparent 55%),
-      radial-gradient(ellipse at 84% 92%, rgba(96, 74, 44, 0.12), transparent 60%),
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/></svg>");
-    font-family: "IM Fell English", Georgia, "Times New Roman", serif;
-    font-size: 18px;
-    line-height: 1.55;
+    font-family: "Libre Franklin", -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-  }}
+  }
 
-  a {{ color: inherit; }}
+  a { color: inherit; text-decoration: none; }
 
-  .sheet {{
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 2.2rem 2.4rem 3rem;
-    background: rgba(240, 232, 214, 0.55);
-    box-shadow: 0 0 0 1px rgba(60, 46, 26, 0.25), 0 22px 48px rgba(60, 44, 22, 0.18);
-  }}
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
-  /* ---------- Masthead ---------- */
-  .masthead {{ text-align: center; }}
-
-  .eyebrow {{
+  /* ---------------- utility strip ---------------- */
+  .utility {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    font-size: 0.74rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 0.55rem;
-  }}
+    padding: 9px 0 7px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  .utility .left { display: flex; gap: 14px; color: var(--ink-soft); }
+  .utility .left span { cursor: default; }
+  .utility .right { display: flex; gap: 12px; align-items: center; color: var(--muted); }
+  .utility .pill {
+    background: var(--ink);
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+  }
 
-  .masthead h1 {{
-    font-family: "UnifrakturMaguntia", "Playfair Display", serif;
+  /* ---------------- masthead ---------------- */
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 1rem;
+    padding: 4px 0 10px;
+  }
+  .mast-date { font-size: 12.5px; line-height: 1.45; color: var(--ink); }
+  .mast-date strong { font-weight: 600; display: block; }
+  .mast-date span { color: var(--muted); font-size: 11.5px; }
+  .logo {
+    font-family: "UnifrakturMaguntia", "Source Serif 4", serif;
     font-weight: 400;
-    font-size: clamp(2.6rem, 7.4vw, 5.6rem);
-    line-height: 1.02;
-    margin: 0.55rem 0 0.4rem;
-    letter-spacing: 0.015em;
-  }}
+    font-size: clamp(2.4rem, 6.2vw, 4.6rem);
+    line-height: 0.95;
+    text-align: center;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+  }
+  .mast-right {
+    text-align: right;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .mast-right b { color: var(--ink); font-weight: 600; }
 
-  .double-rule {{
-    border-top: 3px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    height: 5px;
-    margin: 0.5rem 0 0.45rem;
-  }}
+  .rule-thick { border-top: 1px solid var(--rule-dark); }
+  .rule-thin { border-top: 1px solid var(--rule); margin-top: 2px; }
 
-  .double-rule.thin {{
-    border-top: 2px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    height: 4px;
-  }}
-
-  .edition-line {{
+  /* ---------------- section nav ---------------- */
+  .nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.4rem 1.4rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
+    gap: 0 26px;
+    padding: 9px 0 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .nav button {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 2px 0;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color .12s ease, border-color .12s ease;
+  }
+  .nav button:hover { color: var(--blue); }
+  .nav button[aria-selected="true"] {
+    border-bottom-color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* ---------------- desk ---------------- */
+  .desk-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 16px 0 10px;
+    border-top: 1px solid var(--rule-dark);
+    margin-top: 0;
+  }
+  .desk-head h2 {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink-soft);
-    padding: 0.45rem 0 0.2rem;
-  }}
+  }
+  .desk-head .count { font-size: 11.5px; color: var(--muted); }
 
-  /* ---------- Lead ---------- */
-  .lead {{
-    margin: 2.1rem 0 1.6rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--rule);
+  .desk {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 2rem;
-    align-items: start;
-  }}
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
 
-  .lead h2 {{
-    font-family: "Playfair Display", serif;
-    font-weight: 900;
-    font-size: clamp(2rem, 4.4vw, 3.3rem);
-    line-height: 1.05;
-    margin: 0 0 0.6rem;
-    letter-spacing: -0.01em;
-  }}
+  article {
+    padding: 18px 18px 22px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+  }
+  /* The hidden attribute must beat the flex display above, otherwise a
+     filtered-out card keeps rendering. */
+  article[hidden] { display: none !important; }
+  .desk article:nth-child(4n) { border-right: none; }
 
-  .lead h2 a {{ text-decoration: none; }}
-  .lead h2 a:hover {{ text-decoration: underline; text-decoration-thickness: 2px; }}
+  /* Featured story spans two columns and gets the large treatment. */
+  article.feature {
+    grid-column: span 2;
+    padding: 20px 24px 24px;
+  }
+  article.feature .frame { aspect-ratio: 16 / 9; }
+  article.feature .hed {
+    font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+    line-height: 1.1;
+    margin: 10px 0 10px;
+    letter-spacing: -0.012em;
+  }
+  article.feature .dek { font-size: 1.02rem; line-height: 1.5; }
 
-  .lead .deck {{
-    font-size: 1.12rem;
+  .kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .kicker .src { color: var(--muted); font-weight: 500; letter-spacing: 0.06em; }
+
+  .hed {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.16rem;
+    line-height: 1.2;
+    margin: 8px 0 8px;
+    letter-spacing: -0.004em;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  article.feature .hed { -webkit-line-clamp: 3; }
+  .hed a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+
+  .dek {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 0.93rem;
     line-height: 1.5;
     color: var(--ink-soft);
-  }}
+    margin: 0 0 10px;
+  }
 
-  .lead .deck::first-letter {{
-    float: left;
-    font-family: "Playfair Display", serif;
-    font-weight: 900;
-    font-size: 4.4rem;
-    line-height: 0.82;
-    padding: 0.1rem 0.55rem 0 0;
-    color: var(--ink);
-  }}
+  .meta {
+    margin-top: auto;
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    letter-spacing: 0.03em;
+  }
 
-  .kicker {{
-    font-size: 0.7rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--faint);
-    margin-bottom: 0.7rem;
-  }}
+  /* ---------------- media ---------------- */
+  figure.media { margin: 0 0 12px; }
 
-  /* ---------- Grid ---------- */
-  .broadsheet {{
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-  }}
-
-  .broadsheet > article {{
-    padding: 0 1.5rem 1.7rem;
-    border-right: 1px solid rgba(43, 36, 25, 0.35);
-    margin-bottom: 1.4rem;
-  }}
-
-  .broadsheet > article:nth-child(3n) {{ border-right: none; }}
-
-  .broadsheet > article:nth-child(n + 4) {{
-    border-top: 1px solid rgba(43, 36, 25, 0.35);
-    padding-top: 1.6rem;
-  }}
-
-  article h3 {{
-    font-family: "Playfair Display", serif;
-    font-weight: 700;
-    font-size: 1.42rem;
-    line-height: 1.14;
-    margin: 0.7rem 0 0.5rem;
-  }}
-
-  article h3 a {{ text-decoration: none; }}
-  article h3 a:hover {{ text-decoration: underline; text-decoration-thickness: 1.5px; }}
-
-  article p {{ margin: 0; font-size: 1rem; }}
-
-  .section-tag {{
-    font-family: "IM Fell English", serif;
-    font-size: 0.66rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--faint);
-    border-top: 1px solid rgba(43, 36, 25, 0.35);
-    padding-top: 0.4rem;
-    display: block;
-    margin-bottom: 0.55rem;
-  }}
-
-  /* ---------- Media frames ---------- */
-  figure.media {{ margin: 0 0 0.85rem; }}
-
-  .frame {{
+  .frame {
     position: relative;
     overflow: hidden;
-    background: #14110c;
-    border: 1px solid var(--rule);
-    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px rgba(43, 36, 25, 0.5);
-    aspect-ratio: 16 / 10;
-  }}
+    background: #f2f2f2;
+    aspect-ratio: 3 / 2;
+  }
+  article.feature .frame { aspect-ratio: 16 / 9; }
 
-  .frame.tall {{ aspect-ratio: 4 / 3; }}
-
-  .frame video,
-  .frame .living {{
+  .frame img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }}
-
-  .frame video {{
-    filter: grayscale(100%) contrast(1.35) sepia(18%);
-  }}
-
-  .frame .living {{
-    filter: grayscale(100%) contrast(1.35) sepia(18%);
-    animation: kenburns 24s ease-in-out infinite alternate;
-    transform-origin: 52% 48%;
+    animation: drift 9s ease-in-out infinite alternate;
+    transform-origin: 50% 48%;
     will-change: transform;
-  }}
+  }
 
-  .frame.flicker::after {{
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: rgba(232, 222, 200, 0.06);
-    mix-blend-mode: screen;
-    animation: flicker 5.5s steps(12, end) infinite;
-  }}
+  @keyframes drift {
+    0%   { transform: scale(1.0) translate3d(0, 0, 0); }
+    50%  { transform: scale(1.08) translate3d(-1.6%, 1.2%, 0); }
+    100% { transform: scale(1.04) translate3d(1.4%, -1.0%, 0); }
+  }
 
-  .no-media {{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    font-family: "UnifrakturMaguntia", serif;
-    font-size: 2.1rem;
-    color: rgba(232, 222, 200, 0.5);
-    letter-spacing: 0.05em;
-  }}
-
-  figcaption.credit {{
-    font-size: 0.66rem;
-    letter-spacing: 0.13em;
+  figcaption.credit {
+    font-size: 9.5px;
+    color: var(--muted);
+    padding-top: 4px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--faint);
-    padding-top: 0.35rem;
-    border-bottom: 1px dotted rgba(43, 36, 25, 0.4);
-    padding-bottom: 0.3rem;
-  }}
+  }
 
-  @keyframes kenburns {{
-    0%   {{ transform: scale(1.02) translate3d(0, 0, 0); }}
-    35%  {{ transform: scale(1.10) translate3d(-1.8%, 1.2%, 0); }}
-    70%  {{ transform: scale(1.14) translate3d(1.6%, -1.4%, 0); }}
-    100% {{ transform: scale(1.06) translate3d(-0.8%, -0.6%, 0); }}
-  }}
-
-  @keyframes flicker {{
-    0%   {{ opacity: 0.10; }}
-    8%   {{ opacity: 0.02; }}
-    16%  {{ opacity: 0.14; }}
-    27%  {{ opacity: 0.04; }}
-    38%  {{ opacity: 0.12; }}
-    49%  {{ opacity: 0.01; }}
-    61%  {{ opacity: 0.13; }}
-    73%  {{ opacity: 0.03; }}
-    86%  {{ opacity: 0.09; }}
-    100% {{ opacity: 0.05; }}
-  }}
-
-  /* ---------- Footer ---------- */
-  .colophon {{
-    margin-top: 1.6rem;
-    padding-top: 1.1rem;
-    border-top: 3px double var(--rule);
+  .empty {
+    padding: 60px 0 80px;
     text-align: center;
-    font-size: 0.74rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }}
-
-  .colophon .rule {{
-    font-family: "UnifrakturMaguntia", serif;
+    color: var(--muted);
+    font-family: "Source Serif 4", Georgia, serif;
     font-size: 1rem;
-    letter-spacing: 0.1em;
-    text-transform: none;
-    color: var(--faint);
-    margin-top: 0.35rem;
-  }}
+  }
 
-  .colophon .small {{
-    text-transform: none;
-    letter-spacing: 0.02em;
-    font-size: 0.72rem;
-    color: var(--faint);
-    margin-top: 0.5rem;
-  }}
+  /* ---------------- footer ---------------- */
+  .colophon {
+    margin-top: 34px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-dark);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    justify-content: space-between;
+  }
+  .colophon .logo-small {
+    font-family: "UnifrakturMaguntia", serif;
+    font-size: 15px;
+    color: var(--ink);
+  }
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 900px) {{
-    .sheet {{ padding: 1.6rem 1.4rem 2.4rem; }}
-    .broadsheet {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
-    .broadsheet > article:nth-child(3n) {{ border-right: 1px solid rgba(43, 36, 25, 0.35); }}
-    .broadsheet > article:nth-child(2n) {{ border-right: none; }}
-    .broadsheet > article:nth-child(n + 3) {{
-      border-top: 1px solid rgba(43, 36, 25, 0.35);
-      padding-top: 1.6rem;
-    }}
-    .lead {{ grid-template-columns: 1fr; gap: 1.2rem; }}
-    .lead .media {{ order: -1; }}
-  }}
+  /* ---------------- responsive ---------------- */
+  @media (max-width: 1000px) {
+    .desk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .desk article:nth-child(4n) { border-right: 1px solid var(--rule); }
+    .desk article:nth-child(2n) { border-right: none; }
+    article.feature { grid-column: span 2; grid-row: auto; }
+    .masthead { grid-template-columns: 1fr; justify-items: center; gap: .5rem; }
+    .mast-date, .mast-right { text-align: center; }
+  }
 
-  @media (max-width: 600px) {{
-    body {{ font-size: 17px; }}
-    .sheet {{ padding: 1.2rem 1rem 2rem; }}
-    .broadsheet {{ grid-template-columns: 1fr; }}
-    .broadsheet > article {{
-      border-right: none;
-      padding: 0 0 1.4rem;
-      border-bottom: 1px solid rgba(43, 36, 25, 0.3);
-    }}
-    .broadsheet > article:nth-child(n + 3) {{ padding-top: 0; border-top: none; }}
-    .eyebrow {{ flex-direction: column; gap: 0.2rem; }}
-  }}
+  @media (max-width: 620px) {
+    .desk { grid-template-columns: 1fr; }
+    .desk article { border-right: none !important; }
+    article.feature { grid-column: span 1; padding: 16px 0 20px; }
+    article { padding: 16px 0 20px; }
+    .nav { gap: 0 16px; font-size: 12px; }
+    .utility .left { display: none; }
+  }
 
-  @media (prefers-reduced-motion: reduce) {{
-    .frame .living, .frame.flicker::after {{ animation: none; }}
-  }}
+  @media (prefers-reduced-motion: reduce) {
+    .frame img { animation: none; }
+  }
 </style>
 </head>
 <body>
-<div class="sheet">
+
+<div class="wrap">
+
+  <div class="utility">
+    <div class="left">
+      <span>U.S.</span><span>International</span><span>Canada</span>
+      <span>Español</span><span>中文</span>
+    </div>
+    <div class="right">
+      <span>__EDITION__ Edition</span>
+      <span class="pill">Free to read</span>
+    </div>
+  </div>
 
   <header class="masthead">
-    <div class="eyebrow">
-      <span>Vol. CXXIV · No. {issue_no}</span>
-      <span>Price: One Penny</span>
-      <span>{edition_name} Edition</span>
+    <div class="mast-date">
+      <strong>__DATE__</strong>
+      <span>Today's Paper</span>
     </div>
-    <h1>The Daily Chronicle</h1>
-    <div class="double-rule"></div>
-    <div class="edition-line">
-      <span>{edition_date}</span>
-      <span>Compiled from the World's Free Press</span>
-      <span>{edition_slot} Edition</span>
+    <div class="logo">The Daily Planet</div>
+    <div class="mast-right">
+      <div><b>Vol. CXXIV</b> · No. __ISSUE__</div>
+      <div>Updated __TIME__ UTC</div>
     </div>
-    <div class="double-rule thin"></div>
   </header>
 
-  {lead_block}
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
 
-  <main class="broadsheet">
-    {article_blocks}
+  <nav class="nav" id="nav" aria-label="Sections">
+    <button type="button" data-cat="all" aria-selected="true">Top Stories</button>
+    <button type="button" data-cat="world" aria-selected="false">World</button>
+    <button type="button" data-cat="politics" aria-selected="false">Politics</button>
+    <button type="button" data-cat="business" aria-selected="false">Business</button>
+    <button type="button" data-cat="technology" aria-selected="false">Technology</button>
+    <button type="button" data-cat="science" aria-selected="false">Science</button>
+    <button type="button" data-cat="health" aria-selected="false">Health</button>
+    <button type="button" data-cat="culture" aria-selected="false">Culture</button>
+    <button type="button" data-cat="sports" aria-selected="false">Sports</button>
+  </nav>
+
+  <div class="rule-thin"></div>
+
+  <div class="desk-head">
+    <h2 id="desk-title">Top Stories</h2>
+    <div class="count" id="desk-count">__COUNT__ stories</div>
+  </div>
+
+  <main class="desk" id="desk">
+__ARTICLES__
   </main>
 
+  <p class="empty" id="empty" hidden>No stories filed in this section yet. Try another section, or check back after the next edition.</p>
+
   <footer class="colophon">
-    <div>Set in UnifrakturMaguntia, Playfair Display &amp; IM Fell English — printed by machine in the cloud.</div>
-    <div>All dispatches belong to their respective publishers. Headlines link to the original reporting.</div>
-    {video_note}
-    <div class="rule">— Last updated {updated_at} UTC —</div>
+    <div class="logo-small">The Daily Planet</div>
+    <div>Assembled from __FEEDCOUNT__ free newsrooms · all reporting belongs to its publisher</div>
+    <div>Last updated __TIME__ UTC</div>
   </footer>
 
 </div>
+
+<script>
+(function () {
+  var desk = document.getElementById('desk');
+  var nav = document.getElementById('nav');
+  var title = document.getElementById('desk-title');
+  var count = document.getElementById('desk-count');
+  var empty = document.getElementById('empty');
+  var cards = Array.prototype.slice.call(desk.querySelectorAll('article'));
+
+  function labelFor(cat) {
+    var btn = nav.querySelector('button[data-cat="' + cat + '"]');
+    return btn ? btn.textContent : 'Top Stories';
+  }
+
+  function show(cat) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = (cat === 'all') || (card.getAttribute('data-cat') === cat);
+      card.hidden = !match;
+      card.classList.remove('feature');
+      if (match) { shown++; }
+    });
+    // Exactly one visible card gets the large treatment.
+    for (var i = 0; i < cards.length; i++) {
+      if (!cards[i].hidden) { cards[i].classList.add('feature'); break; }
+    }
+    title.textContent = labelFor(cat);
+    count.textContent = shown + (shown === 1 ? ' story' : ' stories');
+    empty.hidden = shown !== 0;
+  }
+
+  nav.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-cat]');
+    if (!btn) return;
+    Array.prototype.forEach.call(nav.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    });
+    show(btn.getAttribute('data-cat'));
+  });
+
+  show('all');
+})();
+</script>
 </body>
 </html>
 """
 
 
-def render_media(article: dict, tall: bool = False) -> str:
-    """Render the media frame plus an honest credit line."""
-    classes = "frame" + (" tall" if tall else "")
-    poster = esc(article.get("image", ""))
-    caption = ""
-
-    if article.get("video"):
-        mime = "video/webm" if article["video"].endswith(".webm") else "video/mp4"
-        kind = article.get("video_kind", "")
-        if kind == "archive":
-            caption = "Archive film — illustrative · Wikimedia Commons"
-        elif kind == "stock":
-            caption = "Stock film — illustrative · Pexels"
-        else:
-            caption = "Video · " + esc(article["feed"])
-
-        frame = (
-            f'<div class="{classes}">'
-            f'<video autoplay loop muted playsinline preload="metadata" '
-            f'poster="{poster}" aria-label="{esc(article["title"])}">'
-            f'<source src="{esc(article["video"])}" type="{mime}">'
-            f"</video></div>"
+def render_media(article: dict, tall: bool = False, eager: bool = False) -> str:
+    """Render the picture with a small credit line under it."""
+    if article.get("image"):
+        caption = "Photograph \u00b7 " + esc(article["feed"])
+        loading = "eager" if eager else "lazy"
+        return (
+            '<figure class="media">'
+            '<div class="frame">'
+            f'<img src="{esc(article["image"])}" alt="{esc(article["title"])}" '
+            f'loading="{loading}" referrerpolicy="no-referrer">'
+            "</div>"
+            f'<figcaption class="credit">{caption}</figcaption>'
+            "</figure>"
         )
-    elif article.get("image"):
-        frame = (
-            f'<div class="{classes} flicker">'
-            f'<img class="living" src="{poster}" '
-            f'alt="{esc(article["title"])}" loading="lazy" referrerpolicy="no-referrer">'
-            f"</div>"
-        )
-        caption = "Photograph · " + esc(article["feed"])
-    else:
-        frame = (
-            f'<div class="{classes}"><div class="no-media">The Chronicle</div></div>'
-        )
-
-    if not caption:
-        return frame
-    return f'<figure class="media">{frame}<figcaption class="credit">{caption}</figcaption></figure>'
+    return ""
 
 
-def render_article(article: dict) -> str:
-    return f"""<article>
-  <span class="section-tag">{esc(article["feed"])}</span>
-  {render_media(article)}
-  <h3><a href="{esc(article["link"])}" target="_blank" rel="noopener noreferrer">{esc(article["title"])}</a></h3>
-  <p>{esc(article["summary"])}</p>
-</article>"""
-
-
-def render_lead(article: dict) -> str:
-    return f"""<section class="lead">
-  <div class="copy">
-    <div class="kicker">Lead Story · {esc(article["feed"])}</div>
-    <h2><a href="{esc(article["link"])}" target="_blank" rel="noopener noreferrer">{esc(article["title"])}</a></h2>
-    <p class="deck">{esc(article["summary"])}</p>
-  </div>
-  <div class="media">{render_media(article, tall=True)}</div>
-</section>"""
+def render_article(article: dict, feature: bool = False, eager: bool = False) -> str:
+    classes = "feature" if feature else ""
+    cat = esc(article.get("category", "world"))
+    media = render_media(article, eager=eager)
+    age = article.get("age_hours")
+    age_text = f"{age:.0f}h ago" if isinstance(age, (int, float)) else "today"
+    return (
+        f'<article class="{classes}" data-cat="{cat}">'
+        f'<div class="kicker">{esc(article.get("category_label", "World"))} '
+        f'<span class="src">· {esc(article["feed"])}</span></div>'
+        + media
+        + f'<h3 class="hed"><a href="{esc(article["link"])}" target="_blank" '
+        f'rel="noopener noreferrer">{esc(article["title"])}</a></h3>'
+        f'<p class="dek">{esc(article["summary"])}</p>'
+        f'<div class="meta"><span>{age_text}</span></div>'
+        "</article>"
+    )
 
 
 def edition_labels(now: datetime) -> tuple[str, str]:
@@ -1031,33 +1228,28 @@ def build_html(articles: list[dict]) -> str:
     now = datetime.now(timezone.utc)
     # Avoid %-d, which does not exist on Windows.
     edition_date = f"{now.strftime('%A, %B')} {now.day}, {now.year}"
-    updated_at = now.strftime("%Y-%m-%d %H:%M:%S")
-    edition_name, edition_slot = edition_labels(now)
+    updated_at = now.strftime("%H:%M")
+    edition_name, _ = edition_labels(now)
 
-    lead = articles[0]
-    rest = articles[1:]
-    lead_block = render_lead(lead)
-    article_blocks = "\n".join(render_article(a) for a in rest)
-
-    if any(a.get("video") for a in articles):
-        video_note = (
-            '<div class="small">Moving pictures marked \u201carchive film\u201d are '
-            "illustrative footage from Wikimedia Commons and are not recordings "
-            "of the events described.</div>"
+    blocks = []
+    for index, article in enumerate(articles):
+        blocks.append(
+            render_article(article, feature=(index == 0), eager=(index < 9))
         )
-    else:
-        video_note = ""
+    article_blocks = "\n".join(blocks)
 
-    return PAGE_TEMPLATE.format(
-        edition_date=esc(edition_date),
-        edition_name=edition_name,
-        edition_slot=edition_slot,
-        issue_no=now.strftime("%j"),
-        lead_block=lead_block,
-        article_blocks=article_blocks,
-        video_note=video_note,
-        updated_at=esc(updated_at),
-    )
+    page = PAGE_TEMPLATE
+    for token, value in (
+        ("__DATE__", esc(edition_date)),
+        ("__EDITION__", edition_name),
+        ("__ISSUE__", now.strftime("%j")),
+        ("__TIME__", esc(updated_at)),
+        ("__COUNT__", str(len(articles))),
+        ("__FEEDCOUNT__", str(len({a["feed"] for a in articles}))),
+        ("__ARTICLES__", article_blocks),
+    ):
+        page = page.replace(token, value)
+    return page
 
 
 # --------------------------------------------------------------------------
@@ -1105,36 +1297,56 @@ def attach_video(articles: list[dict], api_key: str) -> None:
         print(f"    archive[{topic}] {clip['duration']}s  {article['title'][:46]}")
 
 
+# The order sections appear when the front page interleaves them.
+SECTION_ORDER = [
+    "world", "politics", "business", "technology",
+    "science", "health", "culture", "sports",
+]
+
+
 def interleave(articles: list[dict]) -> list[dict]:
-    """Round-robin across feeds so no column fills with one masthead.
+    """Round-robin across sections, then across publishers within a section.
 
-    Feeds are visited in their configured order, one story each per pass, so a
-    six-feed edition never shows three NPR items side by side.
+    A front page should mix World, Politics, Business and so on rather than
+    stacking every story from the busiest desk at the top.
     """
-    buckets: dict[str, list[dict]] = {}
+    by_section: dict[str, list[dict]] = {}
     for article in articles:
-        buckets.setdefault(article["feed"], []).append(article)
+        by_section.setdefault(article.get("category", "world"), []).append(article)
 
-    order = [feed for feed, _ in FEEDS if feed in buckets]
-    order += [feed for feed in buckets if feed not in order]
+    groups: list[list[dict]] = []
+    for key in SECTION_ORDER:
+        group = by_section.get(key)
+        if not group:
+            continue
+        buckets: dict[str, list[dict]] = {}
+        for article in group:
+            buckets.setdefault(article["feed"], []).append(article)
+        mixed: list[dict] = []
+        depth = max((len(v) for v in buckets.values()), default=0)
+        for i in range(depth):
+            for feed in buckets:
+                if i < len(buckets[feed]):
+                    mixed.append(buckets[feed][i])
+        groups.append(mixed)
 
     out: list[dict] = []
-    depth = max((len(v) for v in buckets.values()), default=0)
+    depth = max((len(g) for g in groups), default=0)
     for i in range(depth):
-        for feed in order:
-            if i < len(buckets[feed]):
-                out.append(buckets[feed][i])
+        for group in groups:
+            if i < len(group):
+                out.append(group[i])
     return out
 
 
 def main() -> int:
-    print("The Daily Chronicle - gathering dispatches...")
+    print("The Daily Planet - gathering dispatches...")
     articles: list[dict] = []
     seen_titles: set[str] = set()
     seen_links: set[str] = set()
 
-    for name, url in FEEDS:
-        batch = fetch_feed(name, url)
+    for section, name, url, take in DESKS:
+        batch = fetch_feed(name, url, section=section, limit=take)
         kept = 0
         for article in batch:
             title_key = re.sub(r"\s+", " ", article["title"]).strip().lower()
@@ -1145,7 +1357,7 @@ def main() -> int:
             seen_links.add(link_key)
             articles.append(article)
             kept += 1
-        print(f"[ok] {name}: {kept} article(s)")
+        print(f"[ok] {section:<10} {name}: {kept}")
 
     if not articles:
         print("[error] No articles could be fetched from any feed.", file=sys.stderr)

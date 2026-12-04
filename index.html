@@ -3,475 +3,485 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Daily Chronicle — Friday, December 4, 2026</title>
-<meta name="description" content="The Daily Chronicle: a vintage broadsheet assembled daily from the world's free press.">
+<title>The Daily Planet — Friday, December 4, 2026</title>
+<meta name="description" content="The Daily Planet: an independent newspaper assembled every four hours from the world's free press.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=IM+Fell+English:ital@0;1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #e8dec8;
-    --ink: #1c1811;
-    --ink-soft: #3a3226;
-    --rule: #2b2419;
-    --faint: #6b5d45;
+    --paper: #ffffff;
+    --ink: #121212;
+    --ink-soft: #333333;
+    --muted: #666666;
+    --rule: #dfdfdf;
+    --rule-dark: #121212;
+    --blue: #326891;
+    --hover: #f7f7f7;
   }
 
   * { box-sizing: border-box; }
 
-  html { background: #d9cdb2; }
+  html { background: var(--paper); }
 
   body {
     margin: 0;
     padding: 0 0 3rem;
+    background: var(--paper);
     color: var(--ink);
-    background-color: var(--paper);
-    background-image:
-      radial-gradient(ellipse at 18% 8%, rgba(120, 96, 60, 0.10), transparent 55%),
-      radial-gradient(ellipse at 84% 92%, rgba(96, 74, 44, 0.12), transparent 60%),
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/></svg>");
-    font-family: "IM Fell English", Georgia, "Times New Roman", serif;
-    font-size: 18px;
-    line-height: 1.55;
+    font-family: "Libre Franklin", -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
-  a { color: inherit; }
+  a { color: inherit; text-decoration: none; }
 
-  .sheet {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 2.2rem 2.4rem 3rem;
-    background: rgba(240, 232, 214, 0.55);
-    box-shadow: 0 0 0 1px rgba(60, 46, 26, 0.25), 0 22px 48px rgba(60, 44, 22, 0.18);
-  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
-  /* ---------- Masthead ---------- */
-  .masthead { text-align: center; }
-
-  .eyebrow {
+  /* ---------------- utility strip ---------------- */
+  .utility {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    font-size: 0.74rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 0.55rem;
+    padding: 9px 0 7px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  .utility .left { display: flex; gap: 14px; color: var(--ink-soft); }
+  .utility .left span { cursor: default; }
+  .utility .right { display: flex; gap: 12px; align-items: center; color: var(--muted); }
+  .utility .pill {
+    background: var(--ink);
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
   }
 
-  .masthead h1 {
-    font-family: "UnifrakturMaguntia", "Playfair Display", serif;
+  /* ---------------- masthead ---------------- */
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 1rem;
+    padding: 4px 0 10px;
+  }
+  .mast-date { font-size: 12.5px; line-height: 1.45; color: var(--ink); }
+  .mast-date strong { font-weight: 600; display: block; }
+  .mast-date span { color: var(--muted); font-size: 11.5px; }
+  .logo {
+    font-family: "UnifrakturMaguntia", "Source Serif 4", serif;
     font-weight: 400;
-    font-size: clamp(2.6rem, 7.4vw, 5.6rem);
-    line-height: 1.02;
-    margin: 0.55rem 0 0.4rem;
-    letter-spacing: 0.015em;
+    font-size: clamp(2.4rem, 6.2vw, 4.6rem);
+    line-height: 0.95;
+    text-align: center;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
   }
-
-  .double-rule {
-    border-top: 3px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    height: 5px;
-    margin: 0.5rem 0 0.45rem;
+  .mast-right {
+    text-align: right;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.6;
   }
+  .mast-right b { color: var(--ink); font-weight: 600; }
 
-  .double-rule.thin {
-    border-top: 2px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    height: 4px;
-  }
+  .rule-thick { border-top: 1px solid var(--rule-dark); }
+  .rule-thin { border-top: 1px solid var(--rule); margin-top: 2px; }
 
-  .edition-line {
+  /* ---------------- section nav ---------------- */
+  .nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.4rem 1.4rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    padding: 0.45rem 0 0.2rem;
+    gap: 0 26px;
+    padding: 9px 0 10px;
+    font-size: 12.5px;
+    font-weight: 500;
   }
-
-  /* ---------- Lead ---------- */
-  .lead {
-    margin: 2.1rem 0 1.6rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--rule);
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 2rem;
-    align-items: start;
-  }
-
-  .lead h2 {
-    font-family: "Playfair Display", serif;
-    font-weight: 900;
-    font-size: clamp(2rem, 4.4vw, 3.3rem);
-    line-height: 1.05;
-    margin: 0 0 0.6rem;
-    letter-spacing: -0.01em;
-  }
-
-  .lead h2 a { text-decoration: none; }
-  .lead h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-
-  .lead .deck {
-    font-size: 1.12rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-  }
-
-  .lead .deck::first-letter {
-    float: left;
-    font-family: "Playfair Display", serif;
-    font-weight: 900;
-    font-size: 4.4rem;
-    line-height: 0.82;
-    padding: 0.1rem 0.55rem 0 0;
+  .nav button {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 2px 0;
+    font: inherit;
     color: var(--ink);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color .12s ease, border-color .12s ease;
   }
+  .nav button:hover { color: var(--blue); }
+  .nav button[aria-selected="true"] {
+    border-bottom-color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* ---------------- desk ---------------- */
+  .desk-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 16px 0 10px;
+    border-top: 1px solid var(--rule-dark);
+    margin-top: 0;
+  }
+  .desk-head h2 {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .desk-head .count { font-size: 11.5px; color: var(--muted); }
+
+  .desk {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  article {
+    padding: 18px 18px 22px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+  }
+  /* The hidden attribute must beat the flex display above, otherwise a
+     filtered-out card keeps rendering. */
+  article[hidden] { display: none !important; }
+  .desk article:nth-child(4n) { border-right: none; }
+
+  /* Featured story spans two columns and gets the large treatment. */
+  article.feature {
+    grid-column: span 2;
+    padding: 20px 24px 24px;
+  }
+  article.feature .frame { aspect-ratio: 16 / 9; }
+  article.feature .hed {
+    font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+    line-height: 1.1;
+    margin: 10px 0 10px;
+    letter-spacing: -0.012em;
+  }
+  article.feature .dek { font-size: 1.02rem; line-height: 1.5; }
 
   .kicker {
-    font-size: 0.7rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--faint);
-    margin-bottom: 0.7rem;
-  }
-
-  /* ---------- Grid ---------- */
-  .broadsheet {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-  }
-
-  .broadsheet > article {
-    padding: 0 1.5rem 1.7rem;
-    border-right: 1px solid rgba(43, 36, 25, 0.35);
-    margin-bottom: 1.4rem;
-  }
-
-  .broadsheet > article:nth-child(3n) { border-right: none; }
-
-  .broadsheet > article:nth-child(n + 4) {
-    border-top: 1px solid rgba(43, 36, 25, 0.35);
-    padding-top: 1.6rem;
-  }
-
-  article h3 {
-    font-family: "Playfair Display", serif;
+    font-size: 10.5px;
     font-weight: 700;
-    font-size: 1.42rem;
-    line-height: 1.14;
-    margin: 0.7rem 0 0.5rem;
-  }
-
-  article h3 a { text-decoration: none; }
-  article h3 a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
-
-  article p { margin: 0; font-size: 1rem; }
-
-  .section-tag {
-    font-family: "IM Fell English", serif;
-    font-size: 0.66rem;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--faint);
-    border-top: 1px solid rgba(43, 36, 25, 0.35);
-    padding-top: 0.4rem;
-    display: block;
-    margin-bottom: 0.55rem;
+    color: var(--ink);
+  }
+  .kicker .src { color: var(--muted); font-weight: 500; letter-spacing: 0.06em; }
+
+  .hed {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.16rem;
+    line-height: 1.2;
+    margin: 8px 0 8px;
+    letter-spacing: -0.004em;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  article.feature .hed { -webkit-line-clamp: 3; }
+  .hed a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+
+  .dek {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0 0 10px;
   }
 
-  /* ---------- Media frames ---------- */
-  figure.media { margin: 0 0 0.85rem; }
+  .meta {
+    margin-top: auto;
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    letter-spacing: 0.03em;
+  }
+
+  /* ---------------- media ---------------- */
+  figure.media { margin: 0 0 12px; }
 
   .frame {
     position: relative;
     overflow: hidden;
-    background: #14110c;
-    border: 1px solid var(--rule);
-    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px rgba(43, 36, 25, 0.5);
-    aspect-ratio: 16 / 10;
+    background: #f2f2f2;
+    aspect-ratio: 3 / 2;
   }
+  article.feature .frame { aspect-ratio: 16 / 9; }
 
-  .frame.tall { aspect-ratio: 4 / 3; }
-
-  .frame video,
-  .frame .living {
+  .frame img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  .frame video {
-    filter: grayscale(100%) contrast(1.35) sepia(18%);
-  }
-
-  .frame .living {
-    filter: grayscale(100%) contrast(1.35) sepia(18%);
-    animation: kenburns 24s ease-in-out infinite alternate;
-    transform-origin: 52% 48%;
+    animation: drift 9s ease-in-out infinite alternate;
+    transform-origin: 50% 48%;
     will-change: transform;
   }
 
-  .frame.flicker::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: rgba(232, 222, 200, 0.06);
-    mix-blend-mode: screen;
-    animation: flicker 5.5s steps(12, end) infinite;
-  }
-
-  .no-media {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    font-family: "UnifrakturMaguntia", serif;
-    font-size: 2.1rem;
-    color: rgba(232, 222, 200, 0.5);
-    letter-spacing: 0.05em;
+  @keyframes drift {
+    0%   { transform: scale(1.0) translate3d(0, 0, 0); }
+    50%  { transform: scale(1.08) translate3d(-1.6%, 1.2%, 0); }
+    100% { transform: scale(1.04) translate3d(1.4%, -1.0%, 0); }
   }
 
   figcaption.credit {
-    font-size: 0.66rem;
-    letter-spacing: 0.13em;
+    font-size: 9.5px;
+    color: var(--muted);
+    padding-top: 4px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--faint);
-    padding-top: 0.35rem;
-    border-bottom: 1px dotted rgba(43, 36, 25, 0.4);
-    padding-bottom: 0.3rem;
   }
 
-  @keyframes kenburns {
-    0%   { transform: scale(1.02) translate3d(0, 0, 0); }
-    35%  { transform: scale(1.10) translate3d(-1.8%, 1.2%, 0); }
-    70%  { transform: scale(1.14) translate3d(1.6%, -1.4%, 0); }
-    100% { transform: scale(1.06) translate3d(-0.8%, -0.6%, 0); }
-  }
-
-  @keyframes flicker {
-    0%   { opacity: 0.10; }
-    8%   { opacity: 0.02; }
-    16%  { opacity: 0.14; }
-    27%  { opacity: 0.04; }
-    38%  { opacity: 0.12; }
-    49%  { opacity: 0.01; }
-    61%  { opacity: 0.13; }
-    73%  { opacity: 0.03; }
-    86%  { opacity: 0.09; }
-    100% { opacity: 0.05; }
-  }
-
-  /* ---------- Footer ---------- */
-  .colophon {
-    margin-top: 1.6rem;
-    padding-top: 1.1rem;
-    border-top: 3px double var(--rule);
+  .empty {
+    padding: 60px 0 80px;
     text-align: center;
-    font-size: 0.74rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  .colophon .rule {
-    font-family: "UnifrakturMaguntia", serif;
+    color: var(--muted);
+    font-family: "Source Serif 4", Georgia, serif;
     font-size: 1rem;
-    letter-spacing: 0.1em;
-    text-transform: none;
-    color: var(--faint);
-    margin-top: 0.35rem;
   }
 
-  .colophon .small {
-    text-transform: none;
-    letter-spacing: 0.02em;
-    font-size: 0.72rem;
-    color: var(--faint);
-    margin-top: 0.5rem;
+  /* ---------------- footer ---------------- */
+  .colophon {
+    margin-top: 34px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-dark);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    justify-content: space-between;
+  }
+  .colophon .logo-small {
+    font-family: "UnifrakturMaguntia", serif;
+    font-size: 15px;
+    color: var(--ink);
   }
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 900px) {
-    .sheet { padding: 1.6rem 1.4rem 2.4rem; }
-    .broadsheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .broadsheet > article:nth-child(3n) { border-right: 1px solid rgba(43, 36, 25, 0.35); }
-    .broadsheet > article:nth-child(2n) { border-right: none; }
-    .broadsheet > article:nth-child(n + 3) {
-      border-top: 1px solid rgba(43, 36, 25, 0.35);
-      padding-top: 1.6rem;
-    }
-    .lead { grid-template-columns: 1fr; gap: 1.2rem; }
-    .lead .media { order: -1; }
+  /* ---------------- responsive ---------------- */
+  @media (max-width: 1000px) {
+    .desk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .desk article:nth-child(4n) { border-right: 1px solid var(--rule); }
+    .desk article:nth-child(2n) { border-right: none; }
+    article.feature { grid-column: span 2; grid-row: auto; }
+    .masthead { grid-template-columns: 1fr; justify-items: center; gap: .5rem; }
+    .mast-date, .mast-right { text-align: center; }
   }
 
-  @media (max-width: 600px) {
-    body { font-size: 17px; }
-    .sheet { padding: 1.2rem 1rem 2rem; }
-    .broadsheet { grid-template-columns: 1fr; }
-    .broadsheet > article {
-      border-right: none;
-      padding: 0 0 1.4rem;
-      border-bottom: 1px solid rgba(43, 36, 25, 0.3);
-    }
-    .broadsheet > article:nth-child(n + 3) { padding-top: 0; border-top: none; }
-    .eyebrow { flex-direction: column; gap: 0.2rem; }
+  @media (max-width: 620px) {
+    .desk { grid-template-columns: 1fr; }
+    .desk article { border-right: none !important; }
+    article.feature { grid-column: span 1; padding: 16px 0 20px; }
+    article { padding: 16px 0 20px; }
+    .nav { gap: 0 16px; font-size: 12px; }
+    .utility .left { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .frame .living, .frame.flicker::after { animation: none; }
+    .frame img { animation: none; }
   }
 </style>
 </head>
 <body>
-<div class="sheet">
+
+<div class="wrap">
+
+  <div class="utility">
+    <div class="left">
+      <span>U.S.</span><span>International</span><span>Canada</span>
+      <span>Español</span><span>中文</span>
+    </div>
+    <div class="right">
+      <span>Afternoon Edition</span>
+      <span class="pill">Free to read</span>
+    </div>
+  </div>
 
   <header class="masthead">
-    <div class="eyebrow">
-      <span>Vol. CXXIV · No. 338</span>
-      <span>Price: One Penny</span>
-      <span>Morning Edition</span>
+    <div class="mast-date">
+      <strong>Friday, December 4, 2026</strong>
+      <span>Today's Paper</span>
     </div>
-    <h1>The Daily Chronicle</h1>
-    <div class="double-rule"></div>
-    <div class="edition-line">
-      <span>Friday, December 4, 2026</span>
-      <span>Compiled from the World's Free Press</span>
-      <span>Morning Edition</span>
+    <div class="logo">The Daily Planet</div>
+    <div class="mast-right">
+      <div><b>Vol. CXXIV</b> · No. 338</div>
+      <div>Updated 13:18 UTC</div>
     </div>
-    <div class="double-rule thin"></div>
   </header>
 
-  <section class="lead">
-  <div class="copy">
-    <div class="kicker">Lead Story · NPR</div>
-    <h2><a href="https://www.npr.org/2026/12/04/g-s1-156673/pedro-pascal-pantone-anthropic-baseball-caine-buffett-news-quiz" target="_blank" rel="noopener noreferrer">What has an AI company done now?! The quiz has the answer</a></h2>
-    <p class="deck">Plus: deaths, airports, baseball and more!</p>
-  </div>
-  <div class="media"><figure class="media"><div class="frame tall flicker"><img class="living" src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5654x3180+0+1/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F2e%2Fbe%2F00f048e14614ad76a62d6fc6be53%2Ftaylor-pedro-micheal.jpg" alt="What has an AI company done now?! The quiz has the answer" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NPR</figcaption></figure></div>
-</section>
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
 
-  <main class="broadsheet">
-    <article>
-  <span class="section-tag">The Guardian</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.guim.co.uk/img/media/25baeec4fecadd21c242ea5a6631fb74e459694b/408_0_2915_2333/master/2915.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=f6283bbfc5dc4ae0c4de211b91e72291" alt="Arrest of wildlife reserve head sparks debate over conservation in Kenya" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure>
-  <h3><a href="https://www.theguardian.com/environment/2026/dec/04/justin-heath-ol-pejeta-conservancy-kenya-arrested-rhino-deaths-aoe" target="_blank" rel="noopener noreferrer">Arrest of wildlife reserve head sparks debate over conservation in Kenya</a></h3>
-  <p>Justin Heath’s detention comes amid audit of Ol Pejeta after 17 black rhinos die at leading conservation site this year One of Kenya’s best-known wildlife conservancies has confirmed the arrest of its chief executive after the alleged discovery of illegal…</p>
-</article>
-<article>
-  <span class="section-tag">BBC News</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/91a2/live/0d5088d0-efca-11f1-99b6-a35a62fa4264.jpg" alt="Five dead in serious incident at Russian nuclear centre, officials say" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC News</figcaption></figure>
-  <h3><a href="https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Five dead in serious incident at Russian nuclear centre, officials say</a></h3>
-  <p>A key research facility in the closed town of Sarov has reported an emergency, but local officials say there is no cause for concern.</p>
-</article>
-<article>
-  <span class="section-tag">NBC News</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_12/nn_cln_rno_nvidia_261203-damxj3.jpg" alt="Democrats and Republicans grill Nvidia CEO Jensen Huang in Senate hearing" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NBC News</figcaption></figure>
-  <h3><a href="https://www.nbcnews.com/nightly-news/video/democrats-and-republicans-grill-nvidia-ceo-jensen-huang-in-senate-hearing-274636357751" target="_blank" rel="noopener noreferrer">Democrats and Republicans grill Nvidia CEO Jensen Huang in Senate hearing</a></h3>
-  <p>Nvidia CEO Jensen Huang faced tough questions from both parties on Capitol Hill during the Senate Banking Committee hearing, including his company’s chip sales, his relationship with an alleged Chinese asset, and his conversations with President Trump. NBC…</p>
-</article>
-<article>
-  <span class="section-tag">ABC News</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.abcnewsfe.com/a/ba34ee85-e781-4e7b-8845-a4e1d951e81f/wirestory_c19adad257734889cc8156b7ec264757_16x9.jpg?w=1600" alt="Philippine VP testifies in impeachment trial on charge of having unexplained wealth" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · ABC News</figcaption></figure>
-  <h3><a href="https://abcnews.com/International/wireStory/philippine-vice-president-testifies-impeachment-trial-charge-unexplained-138657273" target="_blank" rel="noopener noreferrer">Philippine VP testifies in impeachment trial on charge of having unexplained wealth</a></h3>
-  <p>Philippine Vice President Sara Duterte has taken the witness stand in her impeachment trial</p>
-</article>
-<article>
-  <span class="section-tag">The Independent</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://static.independent.co.uk/2026/12/04/09/2026-12-03T201455Z_227012419_HP1EMC318HX04_RTRMADP_3_NVIDIA-CEO-CONGRESS.JPG?width=1200&amp;auto=webp&amp;trim=0%2C0%2C0%2C0" alt="Jensen Huang had access to US nuclear secrets, report claims" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Independent</figcaption></figure>
-  <h3><a href="https://www.independent.co.uk/news/world/americas/us-politics/jensen-huang-security-nuclear-trump-nvidia-b3096709.html" target="_blank" rel="noopener noreferrer">Jensen Huang had access to US nuclear secrets, report claims</a></h3>
-  <p>Nvidia boss held high-level security clearance between 2019 and March this year, potenially allowing him to view sensitive classified information, according to a report</p>
-</article>
-<article>
-  <span class="section-tag">NPR</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://media.npr.org/include/images/facebook-default-wide-s1400-c85.jpg" alt="Morning news brief" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NPR</figcaption></figure>
-  <h3><a href="https://www.npr.org/2026/12/04/nx-s1-6060041/morning-news-brief" target="_blank" rel="noopener noreferrer">Morning news brief</a></h3>
-  <p>Nvidia CEO Jensen Huang faced extensive questions during a contentious Senate hearing, NSA warns AI labs have discovered a potential threat to encryption, fears grow that U.S.-Iran war is expanding.</p>
-</article>
-<article>
-  <span class="section-tag">The Guardian</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.guim.co.uk/img/media/4c88d1add099c6c3b3ded55639b8edc0d08fe00e/488_0_5807_4648/master/5807.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=100de8942be6dfbf6b4680698f692fbe" alt="Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure>
-  <h3><a href="https://www.theguardian.com/world/2026/dec/04/canada-2030-emissions-target-ditched-mark-carney-canadian-politics" target="_blank" rel="noopener noreferrer">Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects</a></h3>
-  <p>Prime minister says the certainties around previous climate plan are now ‘long gone’ as he outlines strategy favouring investments over regulations Mark Carney has said Canada will miss its 2030 emissions target as he unveiled a climate plan that puts…</p>
-</article>
-<article>
-  <span class="section-tag">BBC News</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/79e5/live/87eb3c10-ef62-11f1-99a1-253766e7ad8b.jpg" alt="Dog-poo decoys and DIY detectives - parcel-theft victims tackle crimes police can&#x27;t stop" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC News</figcaption></figure>
-  <h3><a href="https://www.bbc.co.uk/news/articles/cm98xj189ly3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Dog-poo decoys and DIY detectives - parcel-theft victims tackle crimes police can&#x27;t stop</a></h3>
-  <p>Parcel thefts from doorsteps almost never results in an arrest, figures from police forces suggest.</p>
-</article>
-<article>
-  <span class="section-tag">NBC News</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261203-putin-mb-1313-4b2201.jpg" alt="Incident at Russia’s main nuclear research center kills 5" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NBC News</figcaption></figure>
-  <h3><a href="https://www.nbcnews.com/world/russia/russian-nuclear-research-center-sarov-nizhny-novgorod-emergency-fire-rcna612771" target="_blank" rel="noopener noreferrer">Incident at Russia’s main nuclear research center kills 5</a></h3>
-  <p>Five people have been killed in an incident at a production site of Russia’s largest nuclear research center, state media reported Friday, citing regional emergency officials.</p>
-</article>
-<article>
-  <span class="section-tag">ABC News</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.abcnewsfe.com/a/e952cbec-8716-46b2-8034-5482fce5beec/wirestory_c37c7a713acccb0d19560a9879346bde_16x9.jpg?w=1600" alt="Joshua Wong appeals his 10-year prison term in Hong Kong national security case" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · ABC News</figcaption></figure>
-  <h3><a href="https://abcnews.com/International/wireStory/joshua-wong-appeals-10-year-prison-term-hong-138655460" target="_blank" rel="noopener noreferrer">Joshua Wong appeals his 10-year prison term in Hong Kong national security case</a></h3>
-  <p>Hong Kong pro-democracy activist Joshua Wong is appealing the 10-year prison sentence he received for his second conviction under a national security law</p>
-</article>
-<article>
-  <span class="section-tag">The Independent</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://static.independent.co.uk/2026/12/03/20/US_Lunar_Rover_Theft_258_8.jpg?width=1200&amp;auto=webp&amp;crop=3%3A2" alt="Former NASA contractor pleads guilty to stealing a $40,000 lunar rover wheel listed for $2,000 on Facebook" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Independent</figcaption></figure>
-  <h3><a href="https://www.independent.co.uk/news/world/americas/crime/nasa-air-force-louisiana-houston-b3096716.html" target="_blank" rel="noopener noreferrer">Former NASA contractor pleads guilty to stealing a $40,000 lunar rover wheel listed for $2,000 on Facebook</a></h3>
-  <p>Authorities said Thursday that a former NASA contractor admitted to stealing a lunar rover wheel and listing it on Facebook Marketplace</p>
-</article>
-<article>
-  <span class="section-tag">NPR</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/8640x4860+0+450/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F59%2F2f%2Fcd7b878d4c21819d443b9e39c35c%2Fap26337405894437.jpg" alt="Head of Nobel Peace Prize committee won&#x27;t get second term in rare move" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NPR</figcaption></figure>
-  <h3><a href="https://www.npr.org/2026/12/04/nx-s1-6064747/head-nobel-peace-prize-ousted" target="_blank" rel="noopener noreferrer">Head of Nobel Peace Prize committee won&#x27;t get second term in rare move</a></h3>
-  <p>The move follows claims by President Trump that the peace prize is political and tied to the Norwegian government. Trump has long coveted for himself what is considered one of the world&#x27;s most prestigious honors.</p>
-</article>
-<article>
-  <span class="section-tag">The Guardian</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.guim.co.uk/img/media/039fcbd4d035f5baf7dae92a30dc897e9064c346/126_0_3780_3024/master/3780.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=1f99ab3297db6d484f4d8cc784fd1854" alt="Head of Canada’s human rights museum resigns over Palestine exhibit controversy" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure>
-  <h3><a href="https://www.theguardian.com/world/2026/dec/03/canada-human-rights-museum-palestine" target="_blank" rel="noopener noreferrer">Head of Canada’s human rights museum resigns over Palestine exhibit controversy</a></h3>
-  <p>Isha Khan told staff of her departure after Nakba exhibition drew heavy criticism from Jewish Canadian groups The head of Canada’s human rights museum has resigned amid mounting controversy over an exhibition exploring the historical displacement of…</p>
-</article>
-<article>
-  <span class="section-tag">BBC News</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/0706/live/88310d20-efae-11f1-99b6-a35a62fa4264.jpg" alt="Watch: Packages stolen from doorways tracked by BBC" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC News</figcaption></figure>
-  <h3><a href="https://www.bbc.co.uk/news/videos/cm752x3l25eno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Watch: Packages stolen from doorways tracked by BBC</a></h3>
-  <p>Most investigations into doorstep crimes are closed without an identified suspect, police figures suggest.</p>
-</article>
-<article>
-  <span class="section-tag">NBC News</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_12/1796342916833_now_hallie_agr_troy_aikman_261203_S3_1920x1080-r7rjz1.jpg" alt="Troy Aikman to leave ESPN after season, breaking up NFL&#x27;s longest-tenured broadcast crew" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NBC News</figcaption></figure>
-  <h3><a href="https://www.nbcnews.com/video/troy-aikman-to-leave-espn-after-season-breaking-up-nfl-s-longest-tenured-broadcast-crew-274620997689" target="_blank" rel="noopener noreferrer">Troy Aikman to leave ESPN after season, breaking up NFL&#x27;s longest-tenured broadcast crew</a></h3>
-  <p>Troy Aikman, the color commentator for ESPN’s “Monday Night Football,” will not be returning to the network after the conclusion of the current NFL season, his agent told Bloomberg. NBC News sports reporter Andrew Greif discusses whether Aikman will stick…</p>
-</article>
-<article>
-  <span class="section-tag">ABC News</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://i.abcnewsfe.com/a/3d6cecf9-c9f0-452d-a642-1295e294c710/wirestory_efa433552c87548983963c2251ce3cd2_16x9.jpg?w=1600" alt="Ex-husband and former in-laws of Hong Kong socialite Abby Choi found guilty of murder" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · ABC News</figcaption></figure>
-  <h3><a href="https://abcnews.com/International/wireStory/husband-former-laws-hong-kong-socialite-abby-choi-138655461" target="_blank" rel="noopener noreferrer">Ex-husband and former in-laws of Hong Kong socialite Abby Choi found guilty of murder</a></h3>
-  <p>Ex-husband and former in-laws of Hong Kong socialite Abby Choi found guilty of murder</p>
-</article>
-<article>
-  <span class="section-tag">The Independent</span>
-  <figure class="media"><div class="frame flicker"><img class="living" src="https://static.independent.co.uk/2026/12/04/08/2307547348..?trim=0,1,0,1&amp;width=1200&amp;height=800&amp;crop=1200:800" alt="Ukraine-Russia war latest: UK ambassador summoned in Moscow over alleged Burnham-Macron ‘transcript’" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Independent</figcaption></figure>
-  <h3><a href="https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-nato-peace-deal-map-b3096610.html" target="_blank" rel="noopener noreferrer">Ukraine-Russia war latest: UK ambassador summoned in Moscow over alleged Burnham-Macron ‘transcript’</a></h3>
-  <p>Ambassador Nigel Casey called transcript ‘a fake’ as he arrived at Russian foreign ministry on Friday morning</p>
-</article>
+  <nav class="nav" id="nav" aria-label="Sections">
+    <button type="button" data-cat="all" aria-selected="true">Top Stories</button>
+    <button type="button" data-cat="world" aria-selected="false">World</button>
+    <button type="button" data-cat="politics" aria-selected="false">Politics</button>
+    <button type="button" data-cat="business" aria-selected="false">Business</button>
+    <button type="button" data-cat="technology" aria-selected="false">Technology</button>
+    <button type="button" data-cat="science" aria-selected="false">Science</button>
+    <button type="button" data-cat="health" aria-selected="false">Health</button>
+    <button type="button" data-cat="culture" aria-selected="false">Culture</button>
+    <button type="button" data-cat="sports" aria-selected="false">Sports</button>
+  </nav>
+
+  <div class="rule-thin"></div>
+
+  <div class="desk-head">
+    <h2 id="desk-title">Top Stories</h2>
+    <div class="count" id="desk-count">78 stories</div>
+  </div>
+
+  <main class="desk" id="desk">
+<article class="feature" data-cat="world"><div class="kicker">World <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/multimedia/04int-black-sea-food-01-jgfw/04int-black-sea-food-01-jgfw-mediumSquareAt3X.jpg" alt="Attacks on Black Sea Shipping Threaten Global Food Supplies" loading="eager" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/world/europe/russia-ukraine-grain-black-sea.html" target="_blank" rel="noopener noreferrer">Attacks on Black Sea Shipping Threaten Global Food Supplies</a></h3><p class="dek">Russia and Ukraine had good harvests this year, but food the world needs can’t get out, as commercial ships stay away from the Black Sea, now the world’s deadliest waterway.</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="politics"><div class="kicker">Politics <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/multimedia/04daily-nvidia-hearing-gjvz/04daily-nvidia-hearing-gjvz-mediumSquareAt3X.jpg" alt="The Public Interrogation of Jensen Huang" loading="eager" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/podcasts/the-daily/jensen-huang-hearing.html" target="_blank" rel="noopener noreferrer">The Public Interrogation of Jensen Huang</a></h3><p class="dek">Huang, the reinstated chief executive of Nvidia, faced about three hours of fierce questioning. Here’s what happened.</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="business"><div class="kicker">Business <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/multimedia/04db-huang-vlhm/04db-huang-vlhm-mediumSquareAt3X.jpg" alt="Congress Isn’t Done With Jensen Huang" loading="eager" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/business/dealbook/congress-nvidia-huang-testimony.html" target="_blank" rel="noopener noreferrer">Congress Isn’t Done With Jensen Huang</a></h3><p class="dek">Lawmakers may haul Nvidia’s chief executive back for more questions about what he and the company knew about its chips being smuggled into China.</p><div class="meta"><span>0h ago</span></div></article>
+<article class="" data-cat="technology"><div class="kicker">Technology <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/podcasts/04hardfork-ai-wingman/04hardfork-ai-wingman-mediumSquareAt3X.jpg" alt="Can A.I. Help You Get a Second Date?" loading="eager" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/podcasts/hardfork-ai-wingman-dating.html" target="_blank" rel="noopener noreferrer">Can A.I. Help You Get a Second Date?</a></h3><p class="dek">“Perhaps Claude’s first advice should have been, ‘Don’t record these women without telling them that you’re recording them.’”</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="science"><div class="kicker">Science <span class="src">· BBC Science</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/28f6/live/286950f0-efd1-11f1-99b6-a35a62fa4264.png" alt="&#x27;I can&#x27;t go home&#x27;, Nepal flood survivor recalls" loading="eager" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Science</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/videos/cj5y15zz9kp2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">&#x27;I can&#x27;t go home&#x27;, Nepal flood survivor recalls</a></h3><p class="dek">Laxmi Pandey told BBC Verify she believed she would die as floodwaters swept around her family&#x27;s home.</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="health"><div class="kicker">Health <span class="src">· BBC Health</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/60da/live/e632b0b0-efca-11f1-a094-5fdc692f3e33.jpg" alt="Your go-to hangover foods could be making you feel worse - try these swaps instead" loading="eager" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Health</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/cq23jm3lde5vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Your go-to hangover foods could be making you feel worse - try these swaps instead</a></h3><p class="dek">Dr Andrew Scholey a member of the Alcohol Hangover Research Group gives his advice on what you should be eating the morning after a heavy night</p><div class="meta"><span>5h ago</span></div></article>
+<article class="" data-cat="culture"><div class="kicker">Culture <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/02/multimedia/02cul-rockettes-notebook-03-vbkj/02cul-rockettes-notebook-03-vbkj-mediumSquareAt3X.jpg" alt="How Far Does a New Rockettes Dance Swing From the Norm?" loading="eager" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/arts/dance/rockettes-ring-christmas-spectacular.html" target="_blank" rel="noopener noreferrer">How Far Does a New Rockettes Dance Swing From the Norm?</a></h3><p class="dek">After the departure of the Rockettes’ director, a spotlight fell on a new routine in the “Christmas Spectacular.” Our critic checked it out.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="sports"><div class="kicker">Sports <span class="src">· BBC Sport</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/139b/live/45ac5300-e1a9-11f1-8ee3-23d0d09d2796.png" alt="The Chilean &#x27;wonderkid&#x27; at the heart of Wimborne&#x27;s record FA Cup run" loading="eager" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Sport</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/sport/football/articles/cw62pz5pnrdno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">The Chilean &#x27;wonderkid&#x27; at the heart of Wimborne&#x27;s record FA Cup run</a></h3><p class="dek">How has a teenage South American attacking talent, who has trained with Chile&#x27;s national team, ended up playing in the seventh tier of English football?</p><div class="meta"><span>6h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· BBC News</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/c33a/live/3f4229a0-efd1-11f1-a094-5fdc692f3e33.jpg" alt="Five killed in explosives accident at Russian nuclear centre, officials say" loading="eager" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC News</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Five killed in explosives accident at Russian nuclear centre, officials say</a></h3><p class="dek">Officials say there is &quot;no threat to people or the environment&quot; after the incident at a key research facility in the town of Sarov.</p><div class="meta"><span>4h ago</span></div></article>
+<article class="" data-cat="politics"><div class="kicker">Politics <span class="src">· BBC Politics</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/a075/live/5b080e90-efc0-11f1-a716-1bf9cf1a0445.jpg" alt="OECD upgrades UK growth outlook but says inflation risks remain" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Politics</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/ckj05n9p4v3mo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">OECD upgrades UK growth outlook but says inflation risks remain</a></h3><p class="dek">The research organisation says higher energy costs and weather volatility could undermine growth next year.</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="business"><div class="kicker">Business <span class="src">· BBC Business</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/2055/live/192f3600-efcb-11f1-99b6-a35a62fa4264.jpg" alt="Bitcoin hits two-year low over AI encryption fears" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Business</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/cw5y12262y5no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Bitcoin hits two-year low over AI encryption fears</a></h3><p class="dek">Some of the world&#x27;s biggest tech firms have urged organisations to update their encryption systems.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="technology"><div class="kicker">Technology <span class="src">· BBC Technology</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/fe1d/live/7b10b630-efc3-11f1-a716-1bf9cf1a0445.jpg" alt="Game companies told to do more to protect children from loot boxes" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Technology</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/cq98xjre6jeno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Game companies told to do more to protect children from loot boxes</a></h3><p class="dek">The government says agreements with game companies are not working, but stops short of legislation.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="science"><div class="kicker">Science <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/science/04SCI-gene-therapy/04SCI-gene-therapy-mediumSquareAt3X.jpg" alt="A Tragic Death Raises Questions About Gene Therapy for Brain Diseases" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/science/brain-gene-therapy-death.html" target="_blank" rel="noopener noreferrer">A Tragic Death Raises Questions About Gene Therapy for Brain Diseases</a></h3><p class="dek">The failure showcases why the blood-brain barrier continues to confound us. Doctors aren’t sure what to try next.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="health"><div class="kicker">Health <span class="src">· BBC Health</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/21ea/live/c686c6c0-ef11-11f1-bd44-5519a705eaf5.jpg" alt="Health boards reintroduce mandatory face masks as flu cases rise" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Health</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/crjeq1x99l8eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Health boards reintroduce mandatory face masks as flu cases rise</a></h3><p class="dek">The measures come as flu numbers rose by nearly 40% in the last week of November, according to the latest data from Public Health Scotland.</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="culture"><div class="kicker">Culture <span class="src">· BBC Entertainment</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/6724/live/68496190-efd8-11f1-a14b-41252eb5a417.jpg" alt="Celine Dion announces first UK concerts for eight years" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Entertainment</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/cm702lg869j1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Celine Dion announces first UK concerts for eight years</a></h3><p class="dek">The Canadian superstar recently made an acclaimed comeback after health problems.</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="sports"><div class="kicker">Sports <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/21de9860ec7c8dd17ba4c0ef5bc570ef0e16d04c/69_0_4779_3825/master/4779.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=f55e56feb8a7be93a5b137817b12270e" alt="Fans to protest against Old Trafford plans; Maresca’s Pro Ref plea; Dutch FA condemns trio’s historical racist posts: football – live" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/football/live/2026/dec/04/premier-league-fa-cup-news-tottenham-revival-stalls-and-more-football-live" target="_blank" rel="noopener noreferrer">Fans to protest against Old Trafford plans; Maresca’s Pro Ref plea; Dutch FA condemns trio’s historical racist posts: football – live</a></h3><p class="dek">⚽</p><div class="meta"><span>0h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/25baeec4fecadd21c242ea5a6631fb74e459694b/408_0_2915_2333/master/2915.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=f6283bbfc5dc4ae0c4de211b91e72291" alt="Arrest of wildlife reserve head sparks debate over conservation in Kenya" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/environment/2026/dec/04/justin-heath-ol-pejeta-conservancy-kenya-arrested-rhino-deaths-aoe" target="_blank" rel="noopener noreferrer">Arrest of wildlife reserve head sparks debate over conservation in Kenya</a></h3><p class="dek">Justin Heath’s detention comes amid audit of Ol Pejeta after 17 black rhinos die at leading conservation site this year One of Kenya’s best-known wildlife conservancies has confirmed the arrest of its chief executive after the alleged discovery of illegal…</p><div class="meta"><span>6h ago</span></div></article>
+<article class="" data-cat="politics"><div class="kicker">Politics <span class="src">· The Independent</span></div><figure class="media"><div class="frame"><img src="https://static.independent.co.uk/2026/12/04/05/Nvidia_Congress_24_62.jpg?width=1200&amp;auto=webp&amp;crop=3%3A2" alt="Nvidia touts space AI system on SpaceX satellites as lawmakers clash with Jensen Huang on Capitol Hill" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Independent</figcaption></figure><h3 class="hed"><a href="https://www.independent.co.uk/news/world/americas/us-politics/nvidia-jensen-huang-congress-china-b3096828.html" target="_blank" rel="noopener noreferrer">Nvidia touts space AI system on SpaceX satellites as lawmakers clash with Jensen Huang on Capitol Hill</a></h3><p class="dek">Nvidia faces a host of challenges with CEO Jensen Huang&#x27;s return</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="business"><div class="kicker">Business <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/4248f81d3e8a7646823647cf8ebd1a3636e56ce4/669_0_6686_5351/master/6686.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=8a6fbc9bb578ff44eb51daeb94f020d7" alt="UK’s FTSE 100 share index hits record high as AI fears hurt tech stocks – business live" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/business/live/2026/dec/04/stocks-ai-bitcoin-crypto-encryption-fears-us-jobs-ftse-100-latest-news-updates" target="_blank" rel="noopener noreferrer">UK’s FTSE 100 share index hits record high as AI fears hurt tech stocks – business live</a></h3><p class="dek">London’s blue-chip share index has hit a new peak, as investors seek out ‘old economy’ stocks London’s FTSE 100 breaks through 11,000-point barrier for first time World’s economy faces threat of AI-driven market crash and fallout from Middle East war, OECD…</p><div class="meta"><span>0h ago</span></div></article>
+<article class="" data-cat="technology"><div class="kicker">Technology <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/d84a6bf908db0c0abc5013ac73fb7b4a7918c7c2/385_0_4819_3854/master/4819.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=6a4fb96dcdd8748888eba9e66e91b654" alt="Plans for 140 datacentres in UK could see sector consume half country’s 2025 electricity use" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/uk-news/2026/dec/04/rush-build-140-uk-datacentres-derail-net-zero-goals" target="_blank" rel="noopener noreferrer">Plans for 140 datacentres in UK could see sector consume half country’s 2025 electricity use</a></h3><p class="dek">The UK’s datacentre pipeline is the biggest in Europe and could consume 153TWh of electricity each year, analysis finds Plans to build 140 datacentres in the UK could leave the sector using more than half the electricity used by the whole country in 2025, an…</p><div class="meta"><span>6h ago</span></div></article>
+<article class="" data-cat="science"><div class="kicker">Science <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/4bfe54b4406bb922e06af31bb2fa7dd2bd4c0dc3/643_0_3221_2576/master/3221.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=02304332ee32a9ab49ea2f7415aa07bc" alt="Why are we shy, and can we change? - video" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/science/video/2026/dec/04/why-are-we-shy-and-can-we-change-video" target="_blank" rel="noopener noreferrer">Why are we shy, and can we change? - video</a></h3><p class="dek">As Christmas party season approaches, the shy among us may be dreading the intense pressure to socialise at drinks, dinners and secret Santa swaps. It got the Science Weekly team thinking, what is shyness? And is it something you can overcome? Madeleine…</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="health"><div class="kicker">Health <span class="src">· BBC Health</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/45e7/live/29784330-efc1-11f1-a094-5fdc692f3e33.jpg" alt="Hospital doors destroyed when car ploughed into them still broken 3 years on" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Health</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/cq4gnw27k2yzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Hospital doors destroyed when car ploughed into them still broken 3 years on</a></h3><p class="dek">A car crashed through the main entrance to the hospital in 2023 but the revolving door still has not been replaced.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="culture"><div class="kicker">Culture <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/83ae7b3280e4c8b40e6882c46f5a30bf3f611b69/33_648_3673_2937/master/3673.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=214e93cbbc8bb1dbcae39dc5bb3f3664" alt="‘There will be sex!’ Doctor Foster returns for a final dose of toxic love, dirty dinner parties and slutdrops" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/tv-and-radio/2026/dec/04/the-sizzling-return-of-doctor-foster-series-three" target="_blank" rel="noopener noreferrer">‘There will be sex!’ Doctor Foster returns for a final dose of toxic love, dirty dinner parties and slutdrops</a></h3><p class="dek">Suranne Jones is back as the sizzling GP for one last appointment. From tense wedding bells to naughty exes and even ghost sex in the kitchen – this is a prescription for steamy drama not to be missed The Doctor will see you soon. But then never again. Doctor…</p><div class="meta"><span>0h ago</span></div></article>
+<article class="" data-cat="sports"><div class="kicker">Sports <span class="src">· BBC Sport</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/dbb6/live/7e6245b0-ef14-11f1-99a1-253766e7ad8b.jpg" alt="The quickest FA Cup goal that will never be watched again" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Sport</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/sport/football/articles/c6z0knpdzvpyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">The quickest FA Cup goal that will never be watched again</a></h3><p class="dek">Gareth Morris holds a special place in FA Cup folklore after scoring what is believed to be the quickest goal ever scored in the competition.</p><div class="meta"><span>7h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· NPR</span></div><figure class="media"><div class="frame"><img src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/7134x4013+0+372/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F0d%2F04%2F529a12be475895a35413ac5fdf09%2Fgettyimages-2307444562.jpg" alt="Senators subpoena Nvidia&#x27;s board. And, the Gulf war could expand after recent strikes" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NPR</figcaption></figure><h3 class="hed"><a href="https://www.npr.org/2026/12/04/g-s1-157031/up-first-newsletter-jensen-huang-ai-encryption-syria-iran-us-israel-war" target="_blank" rel="noopener noreferrer">Senators subpoena Nvidia&#x27;s board. And, the Gulf war could expand after recent strikes</a></h3><p class="dek">Unsatisfied with Nvidia CEO Jensen Huang&#x27;s testimony, senators have decided to ramp up investigations into what the company knew. And, the Iran war could expand after Syrian officers were killed.</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="politics"><div class="kicker">Politics <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/03/multimedia/03pol-midterm-money-twgp/03pol-midterm-money-twgp-mediumSquareAt3X.jpg" alt="Dark Money and Sly Tricks Were Everywhere in Final Days of Midterms" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/us/politics/midterm-elections-dark-money.html" target="_blank" rel="noopener noreferrer">Dark Money and Sly Tricks Were Everywhere in Final Days of Midterms</a></h3><p class="dek">New filings revealed a surge of late money from shadowy groups tied to both parties, showing the increasingly opaque nature of spending on American elections.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="business"><div class="kicker">Business <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/multimedia/04biz-jobs-report-lmpg/04biz-jobs-report-lmpg-mediumSquareAt3X.jpg" alt="Here’s the latest." loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/live/2026/12/04/business/jobs-report-economy/heres-the-latest" target="_blank" rel="noopener noreferrer">Here’s the latest.</a></h3><p class="dek"></p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="technology"><div class="kicker">Technology <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/03/multimedia/00biz-nvidia-future-1-tcgb/00biz-nvidia-future-1-tcgb-mediumSquareAt3X-v2.jpg" alt="Nvidia’s Future Is One of Unrelenting Scrutiny" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/technology/nvidia-jensen-huang-future.html" target="_blank" rel="noopener noreferrer">Nvidia’s Future Is One of Unrelenting Scrutiny</a></h3><p class="dek">Jensen Huang’s testimony did not satisfy lawmakers, who said they would keep focusing on his company’s role in national security.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="science"><div class="kicker">Science <span class="src">· BBC Science</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/ba29/live/315c4880-efd5-11f1-a094-5fdc692f3e33.jpg" alt="Dolphin sightings hit record levels off west coast of Scotland" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Science</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/videos/c64gn3jd7gglo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Dolphin sightings hit record levels off west coast of Scotland</a></h3><p class="dek">Common dolphins are also now the most frequently recorded cetacean – the collective name for whales, dolphins and porpoise - for the first time in the Hebrides.</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="health"><div class="kicker">Health <span class="src">· BBC Health</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/45ea/live/e5aac1d0-495f-11f1-8cde-350b393d70a2.png" alt="I had chemo in a hospital with a picture of me on the wall, says comedian Rhod Gilbert" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Health</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/c6808154en8go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">I had chemo in a hospital with a picture of me on the wall, says comedian Rhod Gilbert</a></h3><p class="dek">The comedian says there&#x27;s nothing funny about cancer but the irony and humour inspired his new show.</p><div class="meta"><span>7h ago</span></div></article>
+<article class="" data-cat="culture"><div class="kicker">Culture <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/arts/04cul-projectionist-digger/04cul-projectionist-digger-mediumSquareAt3X.jpg" alt="The Real Reason Tom Cruise and ‘Digger’ Are Getting an Oscar Campaign" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/movies/tom-cruise-digger-oscar.html" target="_blank" rel="noopener noreferrer">The Real Reason Tom Cruise and ‘Digger’ Are Getting an Oscar Campaign</a></h3><p class="dek">The film was considered a major flop, but Hollywood heavyweights have turned out to support it.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="sports"><div class="kicker">Sports <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/6fe09e7811234bff6e6cbfd1b1694d513942db19/778_89_3717_2974/master/3717.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=f9fcee502142d3088edf366860a68770" alt="Kane Williamson: ‘The best-ever fail a hell of a lot more than they succeed’" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/sport/2026/dec/04/kane-williamson-the-best-ever-fail-a-hell-of-a-lot-more-than-they-succeed" target="_blank" rel="noopener noreferrer">Kane Williamson: ‘The best-ever fail a hell of a lot more than they succeed’</a></h3><p class="dek">Cricket’s philosopher-king reflects on the ‘sad mess’ of sandpapergate, England’s Bazball era and his shock international retirement “I’m definitely concerned,” Kane Williamson says as he considers the precarious future of Test cricket. The former New Zealand…</p><div class="meta"><span>5h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/multimedia/04spain-immigrant-01-zhpf/04spain-immigrant-01-zhpf-mediumSquareAt3X.jpg" alt="Spain Let 1 Million Migrants Apply for Amnesty. This Is the Story of One." loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/world/europe/spain-immigrant-sanchez-legalization.html" target="_blank" rel="noopener noreferrer">Spain Let 1 Million Migrants Apply for Amnesty. This Is the Story of One.</a></h3><p class="dek">Juan Bedoya, an undocumented migrant in Spain, applied for legal status as part of a mass legalization scheme created by the outgoing Spanish government.</p><div class="meta"><span>8h ago</span></div></article>
+<article class="" data-cat="politics"><div class="kicker">Politics <span class="src">· BBC Politics</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/913d/live/3e403c40-efcc-11f1-99a1-253766e7ad8b.jpg" alt="Tech giants agree to 10 rules for AI development after meeting with the King" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Politics</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/cq4gnw481y3mo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Tech giants agree to 10 rules for AI development after meeting with the King</a></h3><p class="dek">The Dumfries House Principles focus on responsibility and human-centred AI after meeting with tech leaders.</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="business"><div class="kicker">Business <span class="src">· BBC Business</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/d0d4/live/b9a386b0-eda3-11f1-99a1-253766e7ad8b.jpg" alt="Silly, practical or thoughtful - what makes the best Secret Santa gift?" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Business</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/c8e39xwq0q35o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Silly, practical or thoughtful - what makes the best Secret Santa gift?</a></h3><p class="dek">Shoppers share their thoughts on what makes a good gift exchange and how it can go wrong.</p><div class="meta"><span>13h ago</span></div></article>
+<article class="" data-cat="technology"><div class="kicker">Technology <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/2d3832750b4e0b3435ab9c1da113cb94cdd8b8cf/253_0_3293_2633/master/3293.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=60ea54a858d24299ec9fc27ae82ba4cb" alt="Trump seems more than willing to hand control to the Huang gang" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/technology/2026/dec/04/trump-huang-nvidia-power" target="_blank" rel="noopener noreferrer">Trump seems more than willing to hand control to the Huang gang</a></h3><p class="dek">The president has no problem with the Nvidia CEO – just another unelected billionaire with control over our future There were several weighty reasons for Donald Trump to demand the reinstatement of Jensen Huang as CEO of Nvidia after he was found to be having…</p><div class="meta"><span>6h ago</span></div></article>
+<article class="" data-cat="science"><div class="kicker">Science <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/02/multimedia/00CLI-ANCHOVIES-GONE-01-hckf/00CLI-ANCHOVIES-GONE-01-hckf-mediumSquareAt3X.jpg" alt="El Niño Drives Peru’s Anchovies Out of Reach" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/climate/peru-anchovies-seafood-industry.html" target="_blank" rel="noopener noreferrer">El Niño Drives Peru’s Anchovies Out of Reach</a></h3><p class="dek">El Niño is sending shock waves through the global seafood industry by driving anchovies, a key ingredient in food for farmed fish, beyond the reach of fishermen.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="culture"><div class="kicker">Culture <span class="src">· BBC Entertainment</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/8206/live/eb394850-efcd-11f1-a094-5fdc692f3e33.jpg" alt="Taylor Swift addresses why she has not released photos of her wedding dress" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Entertainment</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/c69vwx1rdx18o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Taylor Swift addresses why she has not released photos of her wedding dress</a></h3><p class="dek">&quot;I’ve never heard anyone angrily demand of Travis: &#x27;Show us your tux from the wedding!&#x27; &#x27;Let’s see! Let’s see it!&#x27;&quot; the pop megastar said.</p><div class="meta"><span>12h ago</span></div></article>
+<article class="" data-cat="sports"><div class="kicker">Sports <span class="src">· BBC Sport</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/44b5/live/23a299c0-efd4-11f1-a094-5fdc692f3e33.png" alt="Two WSL players apologise for racist language" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Sport</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/sport/football/articles/c6174zy1ylv8o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Two WSL players apologise for racist language</a></h3><p class="dek">WSL players Caitlin Dijkstra and Marisa Olislagers, alongside Netherlands team-mate Janou Levels, apologise for using racist language in historic social media comments.</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· BBC News</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/51aa/live/76e34c10-efb6-11f1-a094-5fdc692f3e33.jpg" alt="Jensen Huang says AI chips were smuggled into China in bruising Senate hearing" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC News</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Jensen Huang says AI chips were smuggled into China in bruising Senate hearing</a></h3><p class="dek">The Nvidia boss faced an intense grilling from US lawmakers over AI chip smuggling, his affair with an alleged Chinese spy and national security concerns.</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="politics"><div class="kicker">Politics <span class="src">· The Independent</span></div><figure class="media"><div class="frame"><img src="https://static.independent.co.uk/2026/12/04/10/12/Trump-Wonderul-LIfe-03.png?width=1200&amp;auto=webp&amp;trim=139%2C0%2C0%2C2" alt="Trump posts surreal AI version of himself starring in It’s a Wonderful Life – and Ronald Reagan’s there too" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Independent</figcaption></figure><h3 class="hed"><a href="https://www.independent.co.uk/news/world/americas/us-politics/trump-ai-truth-social-wonderful-life-reagan-b3096773.html" target="_blank" rel="noopener noreferrer">Trump posts surreal AI version of himself starring in It’s a Wonderful Life – and Ronald Reagan’s there too</a></h3><p class="dek">President Donald Trump offers slop parody of classic Christmas movie featuring cameos from Melania, Joe Biden, Barack Obama and Kamala Harris</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="business"><div class="kicker">Business <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/8ba5835b3449eac6318f0ec45c764e3d549602f2/540_0_4492_3592/master/4492.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=4c598cb9e581513309f5303c7f661d14" alt="World’s economy faces threat of AI-driven market crash and fallout from Middle East war, OECD warns" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/business/2026/dec/04/world-economy-ai-stock-market-middle-east-oecd" target="_blank" rel="noopener noreferrer">World’s economy faces threat of AI-driven market crash and fallout from Middle East war, OECD warns</a></h3><p class="dek">Organisation says energy price shocks sparked by Iran war and possible stock market crash could cut global growth The global economy is at growing risk of an AI-related stock market crash and the fallout from the war in the Middle East, the Organisation for…</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="technology"><div class="kicker">Technology <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/02/multimedia/2026-11-30-disinfo-superintelligence-index/2026-11-30-disinfo-superintelligence-index-mediumSquareAt3X-v4.png" alt="Who Is Using ‘Super Intelligence,’ Trump’s Preferred A.I. Term?" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/technology/trump-super-intelligence-use.html" target="_blank" rel="noopener noreferrer">Who Is Using ‘Super Intelligence,’ Trump’s Preferred A.I. Term?</a></h3><p class="dek">An analysis of corporate filings, transcripts and social media posts shows the term is not being widely used.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="science"><div class="kicker">Science <span class="src">· BBC Science</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/079d/live/b9c56fa0-eeed-11f1-943d-5d73e9e65b0c.jpg" alt="Refinery closing &#x27;proves&#x27; Scotland needs carbon capture, says new boss" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Science</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/c933g8e8zpzro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Refinery closing &#x27;proves&#x27; Scotland needs carbon capture, says new boss</a></h3><p class="dek">The new owners of Scotland&#x27;s Acorn carbon capture and storage project say it could re-industrialise areas.</p><div class="meta"><span>7h ago</span></div></article>
+<article class="" data-cat="culture"><div class="kicker">Culture <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/548d75182198f7f725f3398d176142267ab6e1f2/606_87_2482_1987/master/2482.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=ed77a7394e07e0b91ad2e30e074cdceb" alt="Star Wars fans like the idea of Ryan Gosling in Starfighter – but we can’t trust Lucasfilm not to mess it up" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/film/2026/dec/04/star-wars-ryan-gosling-starfighter-lucasfilm-project-hail-mary" target="_blank" rel="noopener noreferrer">Star Wars fans like the idea of Ryan Gosling in Starfighter – but we can’t trust Lucasfilm not to mess it up</a></h3><p class="dek">Project Hail Mary has clearly established an appetite for seeing its star in space, but it’s not clear the studio will be able to find the same kind of fresh approach for his franchise debut If you haven’t yet seen the trailer for Star Wars: Starfighter, you…</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="sports"><div class="kicker">Sports <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/33c0aed2f5c23f1262dd4baf256b56179ae97a86/529_0_6309_5045/master/6309.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=6fbbd88b7cdae5a25d7b8900da8258a0" alt="‘It was the release of trauma’: how boxing is helping abuse survivors" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/sport/2026/dec/04/release-trauma-how-boxing-helping-abuse-survivors-fight-forward" target="_blank" rel="noopener noreferrer">‘It was the release of trauma’: how boxing is helping abuse survivors</a></h3><p class="dek">Women who have endured domestic violence are being helped by a programme that gives them back confidence and power. As one participant says: ‘With the exception of the abuse, there’s nothing more scary than stepping into a ring in front of hundreds of people’…</p><div class="meta"><span>7h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/0b338470eff279d20abe4d5ce47c2a38769747c1/559_0_5160_4128/master/5160.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=293e47e7f7c9755ba66b384859d6ad00" alt="Venezuela opposition figure Edmundo González returns from exile after escaping Maduro crackdown" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/world/2026/dec/04/edmundo-gonzalez-returns-exile-venezuela" target="_blank" rel="noopener noreferrer">Venezuela opposition figure Edmundo González returns from exile after escaping Maduro crackdown</a></h3><p class="dek">The recognised winner of Venezuela&#x27;s last presidential election fled the country two years ago to avoid arrest Edmundo González, the man widely believed to have beaten Nicolás Maduro in Venezuela’s stolen 2024 presidential election, has returned to the South…</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="politics"><div class="kicker">Politics <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/multimedia/04pol-trump-cash-fwgp/04pol-trump-cash-fwgp-mediumSquareAt3X-v2.jpg" alt="Trump’s Super PAC Spent Nearly All Its Cash, $471 Million, on Midterm Losses" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/03/us/politics/trump-maga-inc-midterm-elections-republican-party.html" target="_blank" rel="noopener noreferrer">Trump’s Super PAC Spent Nearly All Its Cash, $471 Million, on Midterm Losses</a></h3><p class="dek">The president’s group, MAGA Inc., had just $3.5 million left as of late last month, new filings showed, as he enters the lame-duck phase of his second term.</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="business"><div class="kicker">Business <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/multimedia/04biz-jobs-report-fed-wvpc/04biz-jobs-report-fed-wvpc-mediumSquareAt3X.jpg" alt="Solid Labor Market Gives Fed Flexibility to Focus on Inflation" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/business/economy/solid-labor-market-gives-fed-flexibility-to-focus-on-inflation.html" target="_blank" rel="noopener noreferrer">Solid Labor Market Gives Fed Flexibility to Focus on Inflation</a></h3><p class="dek">The Federal Reserve is expected to raise interest rates for the second time this year at its final gathering of 2026, taking place next week.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="technology"><div class="kicker">Technology <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/arts/04cul-best-videogames-promo/04cul-best-videogames-promo-mediumSquareAt3X.jpg" alt="10 Best Video Games of 2026: G.T.A. 6 and More" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/arts/best-video-games-2026.html" target="_blank" rel="noopener noreferrer">10 Best Video Games of 2026: G.T.A. 6 and More</a></h3><p class="dek">Many of the year’s standout games, including G.T.A. VI and Big Walk, are deeply concerned with relationships and what it means to find connection.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="science"><div class="kicker">Science <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/10/23/multimedia/03SCI-GLASS-stillpromo/03SCI-GLASS-stillpromo-mediumSquareAt3X.jpg" alt="Scientists Revive ‘Lost’ Glass Recipe From China’s Forbidden City" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/science/lost-glass-recipe-ancient-china.html" target="_blank" rel="noopener noreferrer">Scientists Revive ‘Lost’ Glass Recipe From China’s Forbidden City</a></h3><p class="dek">The fiery-hued material will be on display at the Corning Museum of Glass.</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="culture"><div class="kicker">Culture <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/multimedia/04cul-popcast-amelia-01-vgfb/04cul-popcast-amelia-01-vgfb-mediumSquareAt3X.jpg" alt="How Amelia Dimoldenberg Reinvented the Celebrity Interview, and Why She’s Quitting" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/arts/television/amelia-dimoldenberg-popcast-interview.html" target="_blank" rel="noopener noreferrer">How Amelia Dimoldenberg Reinvented the Celebrity Interview, and Why She’s Quitting</a></h3><p class="dek">The host and creator of the YouTube series that helped redefine the modern celebrity interview talks about ending the show after 12 years.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="sports"><div class="kicker">Sports <span class="src">· BBC Sport</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/605a/live/4ca651b0-ef4b-11f1-8981-7532b4bad465.jpg" alt="Olympic cycling gold medallist Barker retires after crash" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Sport</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/sport/olympics/articles/cq2d970k769po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Olympic cycling gold medallist Barker retires after crash</a></h3><p class="dek">Elinor Barker says she was left with no choice but to step away from cycling as she continues to recover from a crash while training in the summer.</p><div class="meta"><span>5h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· NPR</span></div><figure class="media"><div class="frame"><img src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5472x3078+0+285/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F6d%2F86%2Ff362c3bb43e5b517ea63fa4ceb75%2F5-rhinolophus-denti.jpg" alt="Frozen bits of bats could harbor hints about the next spillover virus" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NPR</figcaption></figure><h3 class="hed"><a href="https://www.npr.org/2026/12/04/nx-s1-6062460/coronavirus-covid-bats-frozen" target="_blank" rel="noopener noreferrer">Frozen bits of bats could harbor hints about the next spillover virus</a></h3><p class="dek">How do you find the next virus that might spillover from animals to humans? Fieldwork is essential. But what about digging into museum collections of frozen animal parts?</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="politics"><div class="kicker">Politics <span class="src">· BBC Politics</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/1baf/live/05d54b50-ef51-11f1-8981-7532b4bad465.jpg" alt="Who are the winners and losers from the Scottish Budget?" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Politics</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/cm868vjl9502o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Who are the winners and losers from the Scottish Budget?</a></h3><p class="dek">BBC Verify has examined what we know about how the Scottish Budget is likely to affect different groups across the country.</p><div class="meta"><span>7h ago</span></div></article>
+<article class="" data-cat="business"><div class="kicker">Business <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/afa227f056660d072021f84c9ba658f3100733f4/441_141_2662_2131/master/2662.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=7733164637071ec88fa85f0d4b7657c6" alt="Fears over OpenAI missing revenue targets prompt tech sell-off" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off" target="_blank" rel="noopener noreferrer">Fears over OpenAI missing revenue targets prompt tech sell-off</a></h3><p class="dek">ChatGPT maker, which has struggled to increase sales since September, under pressure before potential IPO Business live – latest updates OpenAI is missing its internal revenue targets, putting further pressure on the ChatGPT maker before a potential stock…</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="science"><div class="kicker">Science <span class="src">· BBC Science</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/bd9c/live/cc90bb70-ef52-11f1-a094-5fdc692f3e33.png" alt="The survivor who still can&#x27;t go home 100 days after Nepal flood" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Science</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/videos/cm2d975e95wgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">The survivor who still can&#x27;t go home 100 days after Nepal flood</a></h3><p class="dek">Laxmi Pandey and her family were filmed huddled on their balcony during the flood that swept through the Nepal-Tibet border in August.</p><div class="meta"><span>7h ago</span></div></article>
+<article class="" data-cat="culture"><div class="kicker">Culture <span class="src">· BBC Entertainment</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/841e/live/48028b60-efc8-11f1-99a1-253766e7ad8b.jpg" alt="&#x27;It&#x27;s powerful to see yourself reflected on screen&#x27;: Anthony Boyle on new film centring working-class voices" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Entertainment</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/crq5vywwg971o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">&#x27;It&#x27;s powerful to see yourself reflected on screen&#x27;: Anthony Boyle on new film centring working-class voices</a></h3><p class="dek">A new film set in Birmingham shows a group of friends realising that dreams and reality don&#x27;t always match.</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="sports"><div class="kicker">Sports <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/6b0642643d4059f3476625aa576f90d0797beea5/0_0_4171_3336/master/4171.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=c3bcf5847d0ec9c55e215dd4d272553e" alt="Christian Wade closes on record 102nd try but transcends mere numbers" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/sport/2026/dec/04/christian-wade-closes-on-record-102nd-try-but-transcends-mere-numbers" target="_blank" rel="noopener noreferrer">Christian Wade closes on record 102nd try but transcends mere numbers</a></h3><p class="dek">The Newcastle wing is one try away from moving clear of Chris Ashton as the Prem’s most prolific scorer In the same, seemingly effortless manner with which he has beaten most of them in the proverbial phone box, Christian Wade is about to ease himself past…</p><div class="meta"><span>5h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/multimedia/04-int-UK-RUSSIA-DIPLO-1-cvfk/04-int-UK-RUSSIA-DIPLO-1-cvfk-mediumSquareAt3X-v2.jpg" alt="‘The Question Is Why’: Europe Ponders Motive as Russia Amplifies Derided Transcript" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/world/europe/russia-macron-burnham-disinformation.html" target="_blank" rel="noopener noreferrer">‘The Question Is Why’: Europe Ponders Motive as Russia Amplifies Derided Transcript</a></h3><p class="dek">A purported conversation between the French and British leaders is widely considered bogus. So why is Moscow so eager to spread it?</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="politics"><div class="kicker">Politics <span class="src">· The Independent</span></div><figure class="media"><div class="frame"><img src="https://static.independent.co.uk/2023/01/26/06/76b61d3174296ce3ef317067c4d0c1daY29udGVudHNlYXJjaGFwaSwxNjc0Nzk3ODQ4-2.69717538.jpg?width=1200&amp;auto=webp&amp;crop=3%3A2" alt="Iran hackers claim US systems were breached as peace talks falter and war fears rise" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Independent</figcaption></figure><h3 class="hed"><a href="https://www.independent.co.uk/news/world/middle-east/iran-handala-hackers-us-jails-b3096812.html" target="_blank" rel="noopener noreferrer">Iran hackers claim US systems were breached as peace talks falter and war fears rise</a></h3><p class="dek">An Iran-linked hacking group with a history of targeting U.S. organizations stole data about inmates in several states and used their computer tablets to send bomb threats to multiple jails, according to the group</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="business"><div class="kicker">Business <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/06/business/06strategies-illo/06strategies-illo-mediumSquareAt3X.jpg" alt="Are Tech Stocks a Bargain or Are They Heading for Trouble?" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/business/tech-stocks-nvidia-proctor-gamble.html" target="_blank" rel="noopener noreferrer">Are Tech Stocks a Bargain or Are They Heading for Trouble?</a></h3><p class="dek">The allure of “growth” companies like Nvidia has dimmed while Steady Eddy “value” stocks like Procter &amp; Gamble have been gaining, our columnist says.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="science"><div class="kicker">Science <span class="src">· BBC Science</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/28e8/live/0562ea60-ef65-11f1-8d3a-df41663ad6e4.jpg" alt="Carney abandons 2030 climate target as his major projects bill advances" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Science</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Carney abandons 2030 climate target as his major projects bill advances</a></h3><p class="dek">Carney says previous climate goals don&#x27;t meet current challenges facing Canada, while Bill C-39, which speeds major projects approvals, clears a key House of Commons vote.</p><div class="meta"><span>12h ago</span></div></article>
+<article class="" data-cat="culture"><div class="kicker">Culture <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/02173beab4926755576b9cda193d7d55c1962a81/0_1875_4082_3266/master/4082.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=e8dabf00c01db34f00bd307609544a72" alt="‘He could make those eyelids sweat’: Jude Law, Nicolas Cage, Jane Horrocks and more remember Michael Caine" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/film/2026/dec/04/jude-law-nicolas-cage-jane-horrocks-remember-michael-caine" target="_blank" rel="noopener noreferrer">‘He could make those eyelids sweat’: Jude Law, Nicolas Cage, Jane Horrocks and more remember Michael Caine</a></h3><p class="dek">Michael Caine was the consummate screen actor, his death this week mourned by cinema fans worldwide. But what was he like behind the scenes? Co-stars and directors share their memories of working with a master Barbara Hershey, co-star, Hannah and Her Sisters…</p><div class="meta"><span>8h ago</span></div></article>
+<article class="" data-cat="sports"><div class="kicker">Sports <span class="src">· BBC Sport</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/21a8/live/1c316560-efbe-11f1-a716-1bf9cf1a0445.jpg" alt="First-round co-leader Mansell misses cut as McIlroy improves in Melbourne" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Sport</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/sport/golf/articles/cw05302jy1pro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">First-round co-leader Mansell misses cut as McIlroy improves in Melbourne</a></h3><p class="dek">England&#x27;s Richard Mansell, who shared the Australian Open lead after the first round, misses the cut at Kingston Heath following a nightmare second round but an improving Rory McIlroy keeps himself in title contention.</p><div class="meta"><span>4h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· BBC News</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/c48f/live/251f4960-eefd-11f1-a5b4-fff2d6983830.jpg" alt="Hong Kong influencer Abby Choi&#x27;s ex-husband and in-laws convicted of her brutal murder" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC News</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/ckm2my74gn6ro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Hong Kong influencer Abby Choi&#x27;s ex-husband and in-laws convicted of her brutal murder</a></h3><p class="dek">The case sent shockwaves through Hong Kong due to Choi&#x27;s prominence and the violent nature of her death.</p><div class="meta"><span>9h ago</span></div></article>
+<article class="" data-cat="politics"><div class="kicker">Politics <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/03/multimedia/03dc-trump-golf-glzf/03dc-trump-golf-glzf-mediumSquareAt3X.jpg" alt="Panel Advances Trump Golf Course and Sculpture Garden Site for Potomac Parks" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/03/us/politics/trump-golf-course-sculpture-garden-potomac-parks.html" target="_blank" rel="noopener noreferrer">Panel Advances Trump Golf Course and Sculpture Garden Site for Potomac Parks</a></h3><p class="dek">A planning commission with numerous Trump allies voted to advance two of his Washington construction projects, a golf course and the site of a planned sculpture garden.</p><div class="meta"><span>10h ago</span></div></article>
+<article class="" data-cat="business"><div class="kicker">Business <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/8840cdcc55133f3d67d5c412ffc633bad0110332/405_168_4218_3378/master/4218.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=e9f2182e22fc6867e06ec38238ffad76" alt="Future of large hydroelectric power project in Scottish Highlands in doubt" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/business/2026/dec/04/hydroelectric-power-project-scottish-highlands-sse-ofgem" target="_blank" rel="noopener noreferrer">Future of large hydroelectric power project in Scottish Highlands in doubt</a></h3><p class="dek">Ofgem approves Coire Glas plan for state support – but SSE disappointed by details and will ‘carefully consider’ next steps The future of a £3bn plan to build one of Great Britain’s first hydroelectric power projects in 40 years is in doubt after its…</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="culture"><div class="kicker">Culture <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/04/world/04cul-only-murders-02/04cul-only-murders-02-mediumSquareAt3X.jpg" alt="‘Only Murders in the Building’ Goes to London" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/arts/television/only-murders-in-the-building-london.html" target="_blank" rel="noopener noreferrer">‘Only Murders in the Building’ Goes to London</a></h3><p class="dek">Season 6 of the mystery comedy usually called “Only Murders in the Building” heads to London, with familiar British faces and a playful approach to cultural conflict.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="sports"><div class="kicker">Sports <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/d9b292c00e730fa81348fbbe68ae1bfa8d370391/115_0_4009_3207/master/4009.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=c106c58d43eb3286d7f36d23cb12808e" alt="Chess: Sindarov stays two points clear of Gukesh in world championship race" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/sport/2026/dec/04/chess-sindarov-stays-two-points-clear-of-gukesh-in-world-championship-race" target="_blank" rel="noopener noreferrer">Chess: Sindarov stays two points clear of Gukesh in world championship race</a></h3><p class="dek">Uzbek grandmaster is also closing in on Magnus Carlsen’s position as No 1 in rankings after taking control in Geneva Javokhir Sindarov is heading for victory against Gukesh Dommaraju in the Fide World Championship match in Geneva and the Uzbek grandmaster…</p><div class="meta"><span>5h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/4c88d1add099c6c3b3ded55639b8edc0d08fe00e/488_0_5807_4648/master/5807.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=100de8942be6dfbf6b4680698f692fbe" alt="Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/world/2026/dec/04/canada-2030-emissions-target-ditched-mark-carney-canadian-politics" target="_blank" rel="noopener noreferrer">Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects</a></h3><p class="dek">Prime minister says the certainties around previous climate plan are now ‘long gone’ as he outlines strategy favouring investments over regulations Mark Carney has said Canada will miss its 2030 emissions target as he unveiled a climate plan that puts…</p><div class="meta"><span>8h ago</span></div></article>
+<article class="" data-cat="politics"><div class="kicker">Politics <span class="src">· The Independent</span></div><figure class="media"><div class="frame"><img src="https://static.independent.co.uk/2026/11/04/15/2302269863..?trim=0,0,0,0&amp;width=1200&amp;height=800&amp;crop=1200:800" alt="Trump’s MAGA super PAC blew almost all its money on backing failed Republicans in midterms: report" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Independent</figcaption></figure><h3 class="hed"><a href="https://www.independent.co.uk/news/world/americas/us-politics/trump-maga-super-pac-midterms-spending-b3096781.html" target="_blank" rel="noopener noreferrer">Trump’s MAGA super PAC blew almost all its money on backing failed Republicans in midterms: report</a></h3><p class="dek">MAGA Inc. had less than $3.5 million in the bank as of late November, after previously reporting more than $400 million in cash in August</p><div class="meta"><span>2h ago</span></div></article>
+<article class="" data-cat="culture"><div class="kicker">Culture <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/f30ac4f64fe6759941e51cde966b0aa6e2696ee7/119_0_2594_2075/master/2594.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=524fd554af31ce7c469999a4001bb3ba" alt="‘We must have been so off our tits!’ How history’s hippest Christmas album ended up a flop – except for one eternal classic" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/music/2026/dec/04/hippest-christmas-album-flop-ze-records" target="_blank" rel="noopener noreferrer">‘We must have been so off our tits!’ How history’s hippest Christmas album ended up a flop – except for one eternal classic</a></h3><p class="dek">In 1981, New York label Ze Records wrangled fringe acts including Suicide and Kid Creole for an original holiday compilation that made almost no one rich. The key players recall their ‘perverse joke’ New York in 1981 was in need of some festive cheer. The New…</p><div class="meta"><span>5h ago</span></div></article>
+<article class="" data-cat="sports"><div class="kicker">Sports <span class="src">· BBC Sport</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/381f/live/ee56a510-eef5-11f1-a5b4-fff2d6983830.jpg" alt="The &#x27;secret weapon&#x27; helping British athletes prepare for LA 2028" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC Sport</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/sport/olympics/articles/cmglr0pz7nglo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">The &#x27;secret weapon&#x27; helping British athletes prepare for LA 2028</a></h3><p class="dek">Cardiff Metropolitan University installs the world&#x27;s first smart track to help athletes train faster.</p><div class="meta"><span>5h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· NPR</span></div><figure class="media"><div class="frame"><img src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3656x2055+311+6/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fba%2Ff3%2F4075766a4ff69dca9e482350d8ae%2F20261004-dsc05551.jpg" alt="They left Iraq for a better life. They died on the front lines of Russia&#x27;s war" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · NPR</figcaption></figure><h3 class="hed"><a href="https://www.npr.org/2026/12/04/nx-s1-6060506/iraq-russia-ukraine-war-mercenaries" target="_blank" rel="noopener noreferrer">They left Iraq for a better life. They died on the front lines of Russia&#x27;s war</a></h3><p class="dek">Lured by the promise of big paychecks, or tricked by recruiters, Iraqis seeking a better life abroad find themselves fighting, and dying, on the front lines of Russia&#x27;s war on Ukraine.</p><div class="meta"><span>3h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· The New York Times</span></div><figure class="media"><div class="frame"><img src="https://static01.nyt.com/images/2026/12/02/multimedia/02Turkey-antiquities-01-jzgh/02Turkey-antiquities-01-jzgh-mediumSquareAt3X.jpg" alt="Turkey Says Its Ancient Treasures Were Stolen. It’s Her Job to Get Them Back." loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The New York Times</figcaption></figure><h3 class="hed"><a href="https://www.nytimes.com/2026/12/04/world/europe/turkey-antiquities.html" target="_blank" rel="noopener noreferrer">Turkey Says Its Ancient Treasures Were Stolen. It’s Her Job to Get Them Back.</a></h3><p class="dek">Zeynep Boz’s work seeking to bring home looted Turkish antiquities has put her at odds with prominent museums and wealthy collectors.</p><div class="meta"><span>0h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· BBC News</span></div><figure class="media"><div class="frame"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/4dd7/live/64b2f960-efa1-11f1-b217-e5f31e8aed83.jpg" alt="BBC boss warns of &#x27;real jeopardy&#x27; for UK media as licence fee decision looms" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · BBC News</figcaption></figure><h3 class="hed"><a href="https://www.bbc.co.uk/news/articles/cm5y1526nr29o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC boss warns of &#x27;real jeopardy&#x27; for UK media as licence fee decision looms</a></h3><p class="dek">There has been a backlash against extending the TV licence to cover streaming services.</p><div class="meta"><span>1h ago</span></div></article>
+<article class="" data-cat="world"><div class="kicker">World <span class="src">· The Guardian</span></div><figure class="media"><div class="frame"><img src="https://i.guim.co.uk/img/media/4311cbd4d8b29f2bece5e806ef6ff3e37ed739a4/318_0_3176_2541/master/3176.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=80b86e1ed126acd15169d4258ffcddd1" alt="Riots linked to Papua independence movement kill at least 62 in Indonesia" loading="lazy" referrerpolicy="no-referrer"></div><figcaption class="credit">Photograph · The Guardian</figcaption></figure><h3 class="hed"><a href="https://www.theguardian.com/world/2026/dec/04/riots-papua-independence-movement-indonesia" target="_blank" rel="noopener noreferrer">Riots linked to Papua independence movement kill at least 62 in Indonesia</a></h3><p class="dek">Police say 69 people injured during violence that erupted after anniversary of Papua’s independence declaration Clashes linked to the independence ambitions of Indonesia’s easternmost Papua island killed at least 62 people over two days this week, national…</p><div class="meta"><span>6h ago</span></div></article>
   </main>
 
+  <p class="empty" id="empty" hidden>No stories filed in this section yet. Try another section, or check back after the next edition.</p>
+
   <footer class="colophon">
-    <div>Set in UnifrakturMaguntia, Playfair Display &amp; IM Fell English — printed by machine in the cloud.</div>
-    <div>All dispatches belong to their respective publishers. Headlines link to the original reporting.</div>
-    
-    <div class="rule">— Last updated 2026-12-04 10:06:58 UTC —</div>
+    <div class="logo-small">The Daily Planet</div>
+    <div>Assembled from 12 free newsrooms · all reporting belongs to its publisher</div>
+    <div>Last updated 13:18 UTC</div>
   </footer>
 
 </div>
+
+<script>
+(function () {
+  var desk = document.getElementById('desk');
+  var nav = document.getElementById('nav');
+  var title = document.getElementById('desk-title');
+  var count = document.getElementById('desk-count');
+  var empty = document.getElementById('empty');
+  var cards = Array.prototype.slice.call(desk.querySelectorAll('article'));
+
+  function labelFor(cat) {
+    var btn = nav.querySelector('button[data-cat="' + cat + '"]');
+    return btn ? btn.textContent : 'Top Stories';
+  }
+
+  function show(cat) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = (cat === 'all') || (card.getAttribute('data-cat') === cat);
+      card.hidden = !match;
+      card.classList.remove('feature');
+      if (match) { shown++; }
+    });
+    // Exactly one visible card gets the large treatment.
+    for (var i = 0; i < cards.length; i++) {
+      if (!cards[i].hidden) { cards[i].classList.add('feature'); break; }
+    }
+    title.textContent = labelFor(cat);
+    count.textContent = shown + (shown === 1 ? ' story' : ' stories');
+    empty.hidden = shown !== 0;
+  }
+
+  nav.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-cat]');
+    if (!btn) return;
+    Array.prototype.forEach.call(nav.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    });
+    show(btn.getAttribute('data-cat'));
+  });
+
+  show('all');
+})();
+</script>
 </body>
 </html>
