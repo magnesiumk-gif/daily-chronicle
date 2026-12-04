@@ -64,38 +64,61 @@ BROWSER_UA = (
 # (section key, source name, feed url, how many stories to take)
 DESKS: list[tuple[str, str, str, int]] = [
     # --- World -------------------------------------------------------------
-    ("world", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", 4),
-    ("world", "BBC News", "https://feeds.bbci.co.uk/news/world/rss.xml", 4),
-    ("world", "The Guardian", "https://www.theguardian.com/world/rss", 4),
-    ("world", "NPR", "https://feeds.npr.org/1001/rss.xml", 3),
+    ("world", "BBC News", "https://feeds.bbci.co.uk/news/world/rss.xml", 3),
+    ("world", "France 24", "https://www.france24.com/en/rss", 3),
+    ("world", "Sky News", "https://feeds.skynews.com/feeds/rss/world.xml", 2),
+    ("world", "The Independent", "https://www.independent.co.uk/news/world/rss", 3),
+    ("world", "NBC News", "https://feeds.nbcnews.com/nbcnews/public/news", 3),
+    ("world", "NPR", "https://feeds.npr.org/1004/rss.xml", 3),
+    ("world", "Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml", 3),
     # --- Politics ----------------------------------------------------------
-    ("politics", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml", 4),
-    ("politics", "BBC Politics", "https://feeds.bbci.co.uk/news/politics/rss.xml", 4),
-    ("politics", "The Independent", "https://www.independent.co.uk/news/world/americas/us-politics/rss", 4),
+    ("politics", "ABC News", "https://abcnews.go.com/abcnews/politicsheadlines", 4),
+    ("politics", "BBC News", "https://feeds.bbci.co.uk/news/politics/rss.xml", 4),
+    ("politics", "NBC News", "https://feeds.nbcnews.com/nbcnews/public/politics", 4),
+    ("politics", "ProPublica", "https://www.propublica.org/feeds/propublica/main", 3),
+    ("politics", "The Independent", "https://www.independent.co.uk/news/world/americas/us-politics/rss", 3),
     # --- Business ----------------------------------------------------------
-    ("business", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", 5),
-    ("business", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml", 4),
-    ("business", "The Guardian", "https://www.theguardian.com/uk/business/rss", 4),
+    ("business", "ABC News", "https://abcnews.go.com/abcnews/moneyheadlines", 4),
+    ("business", "New York Post", "https://nypost.com/business/feed/", 4),
+    ("business", "BBC News", "https://feeds.bbci.co.uk/news/business/rss.xml", 3),
+    ("business", "CNBC", "https://www.cnbc.com/id/100003114/device/rss/rss.html", 3),
+    ("business", "NBC News", "https://feeds.nbcnews.com/nbcnews/public/business", 3),
     # --- Technology --------------------------------------------------------
-    ("technology", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml", 5),
-    ("technology", "BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml", 4),
-    ("technology", "The Guardian", "https://www.theguardian.com/uk/technology/rss", 4),
+    ("technology", "ABC News", "https://abcnews.go.com/abcnews/technologyheadlines", 4),
+    ("technology", "BBC News", "https://feeds.bbci.co.uk/news/technology/rss.xml", 3),
+    ("technology", "The Guardian", "https://www.theguardian.com/uk/technology/rss", 3),
+    ("technology", "NBC News", "https://feeds.nbcnews.com/nbcnews/public/tech", 3),
     # --- Science -----------------------------------------------------------
-    ("science", "BBC Science", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", 5),
-    ("science", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml", 4),
+    ("science", "BBC News", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", 5),
     ("science", "The Guardian", "https://www.theguardian.com/science/rss", 3),
+    ("science", "France 24", "https://www.france24.com/en/tag/science/rss", 2),
     # --- Health ------------------------------------------------------------
-    ("health", "BBC Health", "https://feeds.bbci.co.uk/news/health/rss.xml", 5),
-    ("health", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Health.xml", 4),
-    ("health", "NPR Health", "https://feeds.npr.org/1128/rss.xml", 3),
+    ("health", "BBC News", "https://feeds.bbci.co.uk/news/health/rss.xml", 4),
+    ("health", "The Guardian", "https://www.theguardian.com/society/health/rss", 3),
+    ("health", "NPR", "https://feeds.npr.org/1128/rss.xml", 3),
     # --- Culture -----------------------------------------------------------
-    ("culture", "The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml", 5),
-    ("culture", "BBC Entertainment", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", 4),
-    ("culture", "The Guardian", "https://www.theguardian.com/uk/culture/rss", 4),
+    ("culture", "The Independent", "https://www.independent.co.uk/arts-entertainment/rss", 5),
+    ("culture", "BBC News", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", 4),
+    ("culture", "Sky News", "https://feeds.skynews.com/feeds/rss/entertainment.xml", 3),
+    ("culture", "The Guardian", "https://www.theguardian.com/uk/culture/rss", 3),
     # --- Sports ------------------------------------------------------------
-    ("sports", "BBC Sport", "https://feeds.bbci.co.uk/sport/rss.xml", 6),
-    ("sports", "The Guardian", "https://www.theguardian.com/uk/sport/rss", 5),
+    ("sports", "ABC News", "https://abcnews.go.com/abcnews/sportsheadlines", 5),
+    ("sports", "BBC News", "https://feeds.bbci.co.uk/sport/rss.xml", 4),
+    ("sports", "New York Post", "https://nypost.com/sports/feed/", 4),
+    ("sports", "Sky News", "https://feeds.skynews.com/feeds/rss/sports.xml", 3),
+    ("sports", "The Guardian", "https://www.theguardian.com/uk/sport/rss", 3),
 ]
+
+# Every desk above is free to read end to end. Carried: ABC News, BBC News,
+# NBC News, Sky News, France 24, NPR, ProPublica, Al Jazeera, New York Post,
+# The Independent and The Guardian.
+#
+# Deliberately excluded:
+#   The New York Times - almost everything sits behind a subscription wall.
+#   AP News            - RSS returns 403.
+#   Reuters            - feeds.reuters.com is retired (connection fails).
+#   CBS, CNBC, Al Jazeera world, DW, Moscow Times - live feeds, no usable images.
+#   USA Today          - HTTP 402.
 
 # Kept as an alias so code that iterates sources keeps working.
 FEEDS = DESKS
@@ -213,12 +236,17 @@ def clean_summary(text: str) -> str:
 
 def truncate(text: str, limit: int = SUMMARY_LIMIT) -> str:
     """Truncate at a word boundary, adding an ellipsis when cut."""
+    text = re.sub(r"\s+", " ", text).strip()
     if len(text) <= limit:
         return text
     cut = text[:limit]
     if " " in cut:
         cut = cut.rsplit(" ", 1)[0]
-    return cut.rstrip(" ,;:-–—") + "…"
+    cut = cut.rstrip(" ,;:-–—")
+    # Do not leave a dangling quote or an opening fragment like "NBC News'.
+    if cut.count("'") % 2 == 1:
+        cut = cut[: cut.rfind("'")].rstrip(" ,;:-–—")
+    return cut + "\u2026"
 
 
 def url_path(url: str) -> str:
@@ -492,6 +520,28 @@ SECTIONS: list[tuple[str, str, tuple[str, ...]]] = [
 
 DEFAULT_SECTION = ("world", "World")
 
+# Desk names are per-feed; readers should see the outlet, not the feed.
+BRAND_NAMES = {
+    "BBC Sport": "BBC News",
+    "BBC Science": "BBC News",
+    "BBC Health": "BBC News",
+    "BBC Politics": "BBC News",
+    "BBC Business": "BBC News",
+    "BBC Technology": "BBC News",
+    "BBC Entertainment": "BBC News",
+    "Sky Sports": "Sky News",
+    "NBC Politics": "NBC News",
+    "NBC Business": "NBC News",
+    "NBC Tech": "NBC News",
+    "NPR Health": "NPR",
+}
+
+
+def brand(feed_name: str) -> str:
+    """Collapse section feeds onto the outlet that publishes them."""
+    return BRAND_NAMES.get(feed_name, feed_name)
+
+
 # Section key -> display label, used when a desk is pinned to a section.
 SECTION_LABELS = {key: label for key, label, _ in SECTIONS}
 SECTION_LABELS["world"] = "World"
@@ -741,7 +791,7 @@ def fetch_feed(name: str, url: str, section: str = "", limit: int = 0) -> list[d
 
         articles.append(
             {
-                "feed": name,
+                "feed": brand(name),
                 "title": title,
                 "link": link,
                 "summary": summary,
@@ -927,9 +977,23 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   /* Featured story spans two columns and gets the large treatment. */
   article.feature {
     grid-column: span 2;
+    grid-row: span 2;
     padding: 20px 24px 24px;
   }
-  article.feature .frame { aspect-ratio: 16 / 9; }
+  /* Let the lead photograph absorb the extra height of a two-row card,
+     instead of leaving a dead band of white under the text. */
+  article.feature figure.media {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  article.feature .frame {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 300px;
+    max-height: 430px;
+  }
   article.feature .hed {
     font-size: clamp(1.7rem, 2.8vw, 2.35rem);
     line-height: 1.1;
@@ -946,6 +1010,39 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     color: var(--ink);
   }
   .kicker .src { color: var(--muted); font-weight: 500; letter-spacing: 0.06em; }
+
+  .trending {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 8px 0 2px;
+    padding: 4px 9px;
+    background: #fdeceb;
+    border-left: 3px solid #c8102e;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a00d24;
+  }
+  .trending .n {
+    background: #c8102e;
+    color: #fff;
+    padding: 2px 6px;
+    letter-spacing: 0.04em;
+    border-radius: 2px;
+  }
+
+  .also {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 2px 0 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+  }
+  .also a { color: var(--blue); }
+  .also a:hover { text-decoration: underline; }
 
   .hed {
     font-family: "Source Serif 4", Georgia, serif;
@@ -1096,6 +1193,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   <div class="rule-thin"></div>
 
   <nav class="nav" id="nav" aria-label="Sections">
+    <button type="button" data-cat="trending" aria-selected="false">Trending</button>
     <button type="button" data-cat="all" aria-selected="true">Top Stories</button>
     <button type="button" data-cat="world" aria-selected="false">World</button>
     <button type="button" data-cat="politics" aria-selected="false">Politics</button>
@@ -1145,7 +1243,14 @@ __ARTICLES__
   function show(cat) {
     var shown = 0;
     cards.forEach(function (card) {
-      var match = (cat === 'all') || (card.getAttribute('data-cat') === cat);
+      var match;
+      if (cat === 'trending') {
+        match = Number(card.getAttribute('data-coverage') || 0) > 1;
+      } else if (cat === 'all') {
+        match = true;
+      } else {
+        match = card.getAttribute('data-cat') === cat;
+      }
       card.hidden = !match;
       card.classList.remove('feature');
       if (match) { shown++; }
@@ -1199,15 +1304,46 @@ def render_article(article: dict, feature: bool = False, eager: bool = False) ->
     media = render_media(article, eager=eager)
     age = article.get("age_hours")
     age_text = f"{age:.0f}h ago" if isinstance(age, (int, float)) else "today"
+
+    coverage = article.get("coverage") or []
+    others = article.get("cluster_links") or []
+    badge = ""
+    also = ""
+    if feature and len(coverage) > 1:
+        badge = (
+            '<div class="trending">Trending '
+            f'<span class="n">{len(coverage)} outlets</span></div>'
+        )
+    if others:
+        names = []
+        seen = set()
+        for o in others:
+            if o["feed"] in seen:
+                continue
+            seen.add(o["feed"])
+            names.append(
+                f'<a href="{esc(o["link"])}" target="_blank" '
+                f'rel="noopener noreferrer">{esc(o["feed"])}</a>'
+            )
+        if names:
+            also = (
+                '<div class="also">Also covered by '
+                + ", ".join(names)
+                + "</div>"
+            )
+
     return (
-        f'<article class="{classes}" data-cat="{cat}">'
+        f'<article class="{classes}" data-cat="{cat}"'
+        f' data-coverage="{len(coverage)}">'
         f'<div class="kicker">{esc(article.get("category_label", "World"))} '
         f'<span class="src">· {esc(article["feed"])}</span></div>'
+        + badge
         + media
         + f'<h3 class="hed"><a href="{esc(article["link"])}" target="_blank" '
         f'rel="noopener noreferrer">{esc(article["title"])}</a></h3>'
         f'<p class="dek">{esc(article["summary"])}</p>'
-        f'<div class="meta"><span>{age_text}</span></div>'
+        + also
+        + f'<div class="meta"><span>{age_text}</span></div>'
         "</article>"
     )
 
@@ -1305,6 +1441,125 @@ SECTION_ORDER = [
 ]
 
 
+# Words too common to signal that two headlines are about the same event.
+CLUSTER_STOP = set(
+    """the a an and or but for to of in on at by from with after before over
+    under into out up down off again more most less least very just only also
+    than then that this these those it its as is are was were be been being has
+    have had does do did not no nor so if when while where who whom whose which
+    what why how about against between during through without within would could
+    should may might must can will shall says said say new news report reports
+    reported according officials people world today week month year years first
+    last next one two three four five six seven eight nine ten another other
+    some many much own same such both each few here there now still yet even
+    ever never always often sometimes back around again away""".split()
+)
+
+# Words that appear in so many headlines that sharing one means nothing.
+CLUSTER_TOO_COMMON = set(
+    """uk us usa america american britain british europe european global
+    government minister president prime court police death dies died killed
+    kill kills live update breaking latest video watch exclusive analysis
+    opinion comment review""".split()
+)
+
+
+def cluster_tokens(title: str) -> set[str]:
+    """Significant lowercase words from a headline, for similarity matching."""
+    words = re.findall(r"[A-Za-z][A-Za-z'-]{2,}", title.lower())
+    out = set()
+    for word in words:
+        if word in CLUSTER_STOP or word in CLUSTER_TOO_COMMON:
+            continue
+        out.add(word)
+    return out
+
+
+def rank_trending(articles: list[dict]) -> list[dict]:
+    """Order stories by how many distinct newsrooms are covering the same event.
+
+    Two headlines are treated as the same story when they share at least two
+    significant words. A story carried by four separate publishers is, by any
+    reasonable definition, what is trending today.
+
+    The article that heads the cluster becomes the lead and inherits a
+    ``coverage`` list naming every outlet running it.
+    """
+    tokens = [cluster_tokens(a["title"]) for a in articles]
+    n = len(articles)
+    parent = list(range(n))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    for i in range(n):
+        for j in range(i + 1, n):
+            if not tokens[i] or not tokens[j]:
+                continue
+            shared = tokens[i] & tokens[j]
+            if len(shared) < 2:
+                continue
+            # Two words that are only generic geography still do not count.
+            if all(len(w) < 4 for w in shared):
+                continue
+            union(i, j)
+
+    clusters: dict[int, list[int]] = {}
+    for i in range(n):
+        clusters.setdefault(find(i), []).append(i)
+
+    # Score: how many distinct publishers, then how recent, then how many
+    # articles in total.
+    def score(members: list[int]) -> tuple:
+        outlets = {articles[m]["feed"] for m in members}
+        ages = [articles[m].get("age_hours") for m in members]
+        ages = [a for a in ages if isinstance(a, (int, float))]
+        newest = min(ages) if ages else 999.0
+        return (len(outlets), len(members), -newest)
+
+    ordered = sorted(clusters.values(), key=score, reverse=True)
+
+    ranked: list[dict] = []
+    for members in ordered:
+        members = sorted(
+            members,
+            key=lambda m: (
+                -(len(articles[m].get("summary") or "")),
+                articles[m].get("age_hours") if isinstance(articles[m].get("age_hours"), (int, float)) else 999,
+            ),
+        )
+        head = articles[members[0]]
+        others = [articles[m] for m in members[1:]]
+        outlets = []
+        for m in members:
+            name = articles[m]["feed"]
+            if name not in outlets:
+                outlets.append(name)
+        head["coverage"] = outlets
+        head["story_count"] = len(members)
+        head["cluster_links"] = [
+            {"feed": o["feed"], "title": o["title"], "link": o["link"]}
+            for o in others
+        ]
+        ranked.append(head)
+        # Remaining coverage is folded into the lead, not printed again.
+        for m in members[1:]:
+            articles[m]["_dup"] = True
+
+    kept = [a for a in articles if not a.get("_dup")]
+    for article in articles:
+        article.pop("_dup", None)
+    return ranked + [a for a in kept if a not in ranked]
+
+
 def interleave(articles: list[dict]) -> list[dict]:
     """Round-robin across sections, then across publishers within a section.
 
@@ -1364,7 +1619,17 @@ def main() -> int:
         print("[error] No articles could be fetched from any feed.", file=sys.stderr)
         return 1
 
-    articles = interleave(articles)
+    # Group stories that several newsrooms are covering, and put the most
+    # widely reported one first. That story becomes the lead.
+    print("  ranking by cross-outlet coverage...")
+    ranked = rank_trending(articles)
+    if ranked:
+        lead_outlets = ranked[0].get("coverage") or []
+        print(f"  lead: {len(lead_outlets)} outlets - {ranked[0]['title'][:56]}")
+
+    # Interleave everything below the lead so the grid still mixes sections,
+    # while the trending story stays pinned as the main article.
+    articles = ranked[:1] + interleave(ranked[1:])
 
     api_key = (os.environ.get("PEXELS_API_KEY", "") or "").strip()
     if INCLUDE_VIDEO:
