@@ -2,3 +2,9 @@ venv/
 __pycache__/
 *.pyc
 .env
+
+# Screenshots and scratch scripts used while checking a build.
+_*.png
+_*.js
+_*.py
+_*.ps1
