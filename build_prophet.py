@@ -1143,18 +1143,74 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     .desk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .desk article:nth-child(4n) { border-right: 1px solid var(--rule); }
     .desk article:nth-child(2n) { border-right: none; }
-    article.feature { grid-column: span 2; grid-row: auto; }
+    /* A two-row lead cannot be honoured in a two-column layout without it
+       swallowing the whole row, so it goes back to a single row. */
+    article.feature {
+      grid-column: span 2;
+      grid-row: auto;
+    }
+    article.feature figure.media { display: block; }
+    article.feature .frame {
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      max-height: none;
+      flex: none;
+    }
     .masthead { grid-template-columns: 1fr; justify-items: center; gap: .5rem; }
     .mast-date, .mast-right { text-align: center; }
   }
 
   @media (max-width: 620px) {
-    .desk { grid-template-columns: 1fr; }
+    /* minmax(0, 1fr) rather than 1fr: a plain 1fr track has an automatic
+       minimum, so a wide grid item can push the column past the viewport. */
+    .desk { grid-template-columns: minmax(0, 1fr); }
     .desk article { border-right: none !important; }
-    article.feature { grid-column: span 1; padding: 16px 0 20px; }
-    article { padding: 16px 0 20px; }
-    .nav { gap: 0 16px; font-size: 12px; }
+    article.feature {
+      grid-column: span 1;
+      grid-row: auto;
+      padding: 14px 0 18px;
+    }
+    article { padding: 14px 0 18px; }
+
+    /* The lead runs full width, so its photo must not be forced tall. */
+    article.feature figure.media { display: block; }
+    article.feature .frame {
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      max-height: none;
+      flex: none;
+    }
+    article.feature .hed {
+      font-size: clamp(1.35rem, 6.2vw, 1.75rem);
+      line-height: 1.15;
+    }
+    .desk-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 12px 0 8px;
+    }
+    .nav {
+      gap: 0 14px;
+      font-size: 12px;
+      padding: 8px 0 9px;
+    }
+    .utility {
+      justify-content: center;
+      padding: 7px 0 5px;
+      font-size: 10.5px;
+    }
     .utility .left { display: none; }
+    .masthead { padding: 2px 0 8px; }
+    .logo { font-size: clamp(1.9rem, 10.5vw, 2.6rem); }
+    .mast-right { font-size: 10.5px; }
+    .wrap { padding: 0 15px; }
+
+    /* On a phone the nameplate should come first, then the date. */
+    .masthead { display: flex; flex-direction: column; align-items: center; }
+    .masthead .logo { order: 1; }
+    .masthead .mast-date { order: 2; text-align: center; }
+    .masthead .mast-right { order: 3; text-align: center; }
   }
 
   @media (prefers-reduced-motion: reduce) {
