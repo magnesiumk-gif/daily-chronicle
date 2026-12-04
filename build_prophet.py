@@ -1233,9 +1233,10 @@ def build_html(articles: list[dict]) -> str:
 
     blocks = []
     for index, article in enumerate(articles):
-        blocks.append(
-            render_article(article, feature=(index == 0), eager=(index < 9))
-        )
+        # Every picture loads eagerly. With lazy loading, a section tab can pull
+        # a previously off-screen card into view before the browser fetches it,
+        # leaving an empty grey frame where a photo should be.
+        blocks.append(render_article(article, feature=(index == 0), eager=True))
     article_blocks = "\n".join(blocks)
 
     page = PAGE_TEMPLATE
