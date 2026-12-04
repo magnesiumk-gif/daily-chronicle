@@ -38,7 +38,7 @@ Kept here so nobody re-adds them on a hunch.
 ## Run it locally
 
 ```powershell
-cd daily-chronicle
+cd Daily-Planet
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -60,7 +60,7 @@ No server, no hosting bill, and **nothing runs on this PC**. GitHub Actions
 rebuilds the paper on a schedule, commits the new `index.html`, and GitHub Pages
 serves it.
 
-**1. Create a public repository** — e.g. `daily-chronicle`.
+**1. Create a public repository** — e.g. `Daily-Planet`.
 GitHub Pages on a free account requires a public repo.
 
 **2. Push this folder:**
@@ -70,7 +70,7 @@ git init
 git add .
 git commit -m "The Daily Chronicle: first edition"
 git branch -M main
-git remote add origin https://github.com/<your-user>/daily-chronicle.git
+git remote add origin https://github.com/<your-user>/Daily-Planet.git
 git push -u origin main
 ```
 
@@ -80,7 +80,7 @@ Branch: `main` → Folder: `/ (root)` → Save.*
 Your paper appears at:
 
 ```
-https://<your-user>.github.io/daily-chronicle/
+https://<your-user>.github.io/Daily-Planet/
 ```
 
 **4. The schedule is already set** in `.github/workflows/daily-update.yml`:
@@ -149,3 +149,4 @@ footage of the specific event being reported.
 - `prefers-reduced-motion` disables the Ken Burns and flicker animation.
 - The Guardian's CDN signs its image URLs against the width parameter, so their
   photos stay at the 700 px the feed publishes — still ample for three columns.
+

@@ -39,7 +39,7 @@ MAX_VIDEOS = 6
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 # Wikimedia requires a descriptive UA with a contact point.
 COMMONS_UA = (
-    "DailyChronicleBot/1.0 (https://github.com/daily-chronicle; "
+    "DailyChronicleBot/1.0 (https://github.com/magnesiumk-gif/Daily-Planet; "
     "chronicle-bot@example.org) python-requests"
 )
 OUTPUT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
@@ -1400,3 +1400,4 @@ if __name__ == "__main__":
     except Exception as exc:  # noqa: BLE001 - final guard: no raw traceback
         print(f"[fatal] Build failed: {exc}", file=sys.stderr)
         sys.exit(1)
+
